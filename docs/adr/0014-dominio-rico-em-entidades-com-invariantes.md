@@ -3,7 +3,7 @@
 ## Status
 Aceito — 2026-10-24
 
-Substitui a [0007](0007-dominio-anemico-na-v1.md).
+Substitui a [0007](0007-dominio-anemico-na-v1.md). Substitui parcialmente a [0004](0004-checkout-apenas-via-carrinho-v1.md), no ponto "a lógica de criação do pedido fica no controller, sem `OrderService`".
 
 ## Contexto
 A 0007 manteve o domínio anêmico na v1, de forma deliberada, como ponto de partida para a refatoração. Na v2, o domínio ganhou regras que dependem de estado e de atores: a máquina de estados do pedido, a compra que agrupa pedidos por vendedor e o carrinho com limites de quantidade. Com a lógica nos services, nada impede que essas regras sejam contornadas por uma atribuição direta, e elas só podem ser testadas por integração.

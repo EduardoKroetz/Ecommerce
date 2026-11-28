@@ -90,6 +90,8 @@ internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvi
 
     public async Task<bool> TryDecrementStockAsync(int productId, int quantity)
     {
+        // Check and write in one atomic command, relative to the current balance: no window for a concurrent
+        // checkout to sell the same units. Never write a balance read before (ADR 0018)
         var updatedRows = await dbContext.Products
             .Where(p => p.Id == productId && p.StockBalance >= quantity)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.StockBalance, p => p.StockBalance - quantity));
@@ -99,6 +101,8 @@ internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvi
 
     public async Task IncrementStockAsync(int productId, int quantity)
     {
+        // Unconditional: whether the stock should be returned at all is guarded by the optimistic concurrency
+        // on the order and purchase status (ADR 0018, ADR 0019)
         await dbContext.Products
             .Where(p => p.Id == productId)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.StockBalance, p => p.StockBalance + quantity));
@@ -106,6 +110,7 @@ internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvi
 
     public async Task<bool> TryAdjustStockAsync(int productId, int quantity)
     {
+        // Relative adjustment, not a new balance: a seller adjustment never overwrites a concurrent sale (ADR 0018)
         var updatedRows = await dbContext.Products
             .Where(p => p.Id == productId && p.StockBalance + quantity >= 0)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.StockBalance, p => p.StockBalance + quantity));
