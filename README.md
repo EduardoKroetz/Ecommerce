@@ -36,7 +36,7 @@ cd Ecommerce
 docker-compose up -d
 
 # 3. Rodar a API (as migrations são aplicadas automaticamente no startup)
-dotnet run
+dotnet run --project src/Ecommerce.Api
 
 # 4. API disponível em
 #    http://localhost:8000

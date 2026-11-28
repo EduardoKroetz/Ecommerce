@@ -23,9 +23,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Ecommerce.Application\Ecommerce.Application.csproj" />
-    <ProjectReference Include="..\Ecommerce.Infra\Ecommerce.Infra.csproj" />
-    <ProjectReference Include="..\Ecommerce.Api\Ecommerce.Api.csproj" />
+    <ProjectReference Include="..\..\src\Ecommerce.Application\Ecommerce.Application.csproj" />
+    <ProjectReference Include="..\..\src\Ecommerce.Infra\Ecommerce.Infra.csproj" />
+    <ProjectReference Include="..\..\src\Ecommerce.Api\Ecommerce.Api.csproj" />
   </ItemGroup>
 
 </Project>
