@@ -1,7 +1,9 @@
 # 0014 - Domínio rico em entidades com invariantes
 
 ## Status
-Aceito — substitui a [0007](0007-dominio-anemico-na-v1.md)
+Aceito — 2026-10-24
+
+Substitui a [0007](0007-dominio-anemico-na-v1.md).
 
 ## Contexto
 A 0007 manteve o domínio anêmico na v1, de forma deliberada, como ponto de partida para a refatoração. Na v2, o domínio ganhou regras que dependem de estado e de atores: a máquina de estados do pedido, a compra que agrupa pedidos por vendedor e o carrinho com limites de quantidade. Com a lógica nos services, nada impede que essas regras sejam contornadas por uma atribuição direta, e elas só podem ser testadas por integração.

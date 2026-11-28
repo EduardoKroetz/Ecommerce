@@ -1,7 +1,7 @@
 # 0017 - Relação entre Purchase e Order
 
 ## Status
-Aceito
+Aceito — 2026-10-24
 
 ## Contexto
 Purchase e Order são agregados separados ([0015](0015-ddd-tatico-leve-agregados-como-fronteira-de-consistencia.md)): o Order é alterado pelo vendedor de forma independente. Mas a Purchase só existe a partir dos seus pedidos, e os totais dela são derivados deles. O cálculo dos totais estava no service, e o construtor do Order exigia o id da Purchase, enquanto a Purchase precisaria dos Orders para se construir: um ciclo na criação.

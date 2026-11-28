@@ -1,7 +1,7 @@
 # 0010 - Tratamento de erros via Exception (sem Result Pattern)
 
 ## Status
-Aceito
+Aceito — 2026-10-12
 
 ## Contexto
 Os métodos de aplicação precisam sinalizar falhas — tanto falhas de recurso

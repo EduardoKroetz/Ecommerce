@@ -1,7 +1,7 @@
 # 0003 - Preço vivo do carrinho vs congelado do pedido
 
 ## Status
-Aceito
+Aceito — 2026-10-06
 
 ## Contexto
 O item do carrinho e o item do pedido tratam preço de formas opostas. É preciso definir, em cada um, se o preço acompanha o produto (vivo) ou é fixado (congelado).

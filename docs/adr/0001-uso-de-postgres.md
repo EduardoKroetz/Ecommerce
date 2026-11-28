@@ -1,7 +1,7 @@
 # 0001 - Uso de PostgreSQL como banco de dados
 
 ## Status
-Aceito
+Aceito — 2026-10-06
 
 ## Contexto
 A stack comum de .NET para persistência de dados é o SQL Server. Porém como é um projeto pessoal,

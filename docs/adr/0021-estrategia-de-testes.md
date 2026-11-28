@@ -1,7 +1,7 @@
 # 0021 - Estratégia de testes: unitários no domínio, integração nos services
 
 ## Status
-Aceito
+Aceito — 2026-11-11
 
 ## Contexto
 O projeto não tem testes automatizados no repositório. As refatorações para domínio rico ([0014](0014-dominio-rico-em-entidades-com-invariantes.md), [0015](0015-ddd-tatico-leve-agregados-como-fronteira-de-consistencia.md)) foram validadas por scripts e2e fora do repositório, rodados manualmente: a verificação não é versionada nem roda no CI.
@@ -31,7 +31,7 @@ O comportamento crítico está em três lugares:
 - **Projetos separados:** `Ecommerce.UnitTests` (domínio) e `Ecommerce.IntegrationTests` (services e API). Têm velocidades e dependências diferentes e podem rodar em etapas distintas do CI.
 - **xUnit** como framework.
 - **Sem `InternalsVisibleTo` para os projetos de teste:** os testes usam só a API pública. Precisar de um membro `internal` é sinal de problema no teste ou no design.
-- As convenções de escrita (nomes, estrutura, dados de teste e asserções) ficam em `docs/Conventions.md`.
+- As convenções de escrita (nomes, estrutura, dados de teste e asserções) ficam em `docs/testing.md`.
 
 ## Consequências
 - ➕ Atomicidade e concorrência ficam verificáveis: o teste observa o estado final no banco, inclusive o rollback em conflito.

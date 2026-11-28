@@ -1,7 +1,7 @@
 # 0002 - Persistência e modelagem do carrinho
 
 ## Status
-Aceito
+Aceito — 2026-10-06
 
 ## Contexto
 Duas decisões resolvidas em conjunto:

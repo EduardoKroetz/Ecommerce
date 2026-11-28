@@ -7,8 +7,10 @@
   <Folder Name="/docs/">
     <File Path="docs/Conventions.md" />
     <File Path="docs/domain-model.md" />
+    <File Path="docs/testing.md" />
   </Folder>
   <Folder Name="/docs/adr/">
+    <File Path="docs/adr/README.md" />
     <File Path="docs/adr/0001-uso-de-postgres.md" />
     <File Path="docs/adr/0002-persistencia-e-modelagem-do-carrinho.md" />
     <File Path="docs/adr/0003-preco-vivo-carrinho-vs-congelado-pedido.md" />
@@ -38,6 +40,7 @@
     <Project Path="src/Ecommerce.Infra/Ecommerce.Infra.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <File Path="tests/CLAUDE.md" />
     <Project Path="tests/Ecommerce.IntegrationTests/Ecommerce.IntegrationTests.csproj" />
     <Project Path="tests/Ecommerce.UnitTests/Ecommerce.UnitTests.csproj" Id="22001fa9-f144-4e47-8188-e2b690a66578" />
   </Folder>

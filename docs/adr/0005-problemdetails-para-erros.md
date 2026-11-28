@@ -1,7 +1,7 @@
 # 0005 - ProblemDetails para respostas de erro
 
 ## Status
-Aceito
+Aceito — 2026-10-06
 
 ## Contexto
 A API precisa de um formato consistente para respostas de erro. Duas opções: um DTO de erro próprio do sistema, ou o `ProblemDetails` nativo do ASP.NET Core (RFC 9457).

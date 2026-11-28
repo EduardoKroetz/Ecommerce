@@ -1,7 +1,7 @@
 # 0008 - Repository para acesso a dados na Application
 
 ## Status
-Aceito
+Aceito — 2026-10-08
 
 ## Contexto
 A camada Application precisa acessar dados persistidos. O `DbContext` do EF

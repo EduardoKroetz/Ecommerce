@@ -1,7 +1,7 @@
 # 0004 - Checkout apenas via carrinho na v1 (sem compra avulsa, sem OrderService)
 
 ## Status
-Aceito
+Aceito — 2026-10-06
 
 ## Contexto
 A criação de pedido pode nascer de dois caminhos: checkout do carrinho ou compra avulsa (comprar um produto direto, sem carrinho). 

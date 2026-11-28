@@ -1,0 +1,55 @@
+# Padrões de teste
+
+Como escrever os testes. O que testar em cada nível e por quê: [ADR 0021](adr/0021-estrategia-de-testes.md).
+As peças da infraestrutura dos testes de integração e as armadilhas conhecidas: [README do IntegrationTests](../tests/Ecommerce.IntegrationTests/README.md).
+
+- Cada comportamento é testado no nível mais barato em que pode ser observado. Ex.: a idempotência de
+  `Product.AddCategory` é unitária; a integração só prova que o vínculo é gravado e removido.
+
+## Organização
+- `Ecommerce.UnitTests` testa o domínio; `Ecommerce.IntegrationTests` testa services e API.
+- Uma classe `{Entidade}Tests` por agregado. Itens do agregado são testados na classe da raiz
+  (`OrderItem` em `OrderTests`), com o prefixo do item no nome do teste (`CreateOrderItem_...`).
+- Pastas espelham o que é testado (`Entities/`). As classes de dados de teste ficam em `TestData/`.
+
+## Nomes
+- Padrão `{Método}_{Condição}_{Resultado}`. O método vai sem o sufixo `Async`, que é assinatura e não comportamento: `Create_...`, nunca `CreateAsync_...`.
+- Condição: `With...` para a entrada (`Create_WithoutItems`), `When...` para o estado (`MarkAsPaid_WhenAwaitingPayment`).
+  Omitida quando o cenário é o caso válido padrão (`Create_StartsAwaitingPayment`).
+- Resultado: `IsRejected` para rejeição do domínio, `MovesTo{Status}` para transição de status.
+  Exceções da aplicação: `IsNotFound`, `IsUnauthorized`, `IsForbidden`, `IsConflict`, `IsInvalid` (`ValidationException`),
+  `IsConcurrencyConflict` (`DbUpdateConcurrencyException`).
+  Nos demais casos, descreve o que é verificado (`Create_TotalIsSumOfItemPriceTimesQuantity`).
+
+## Estrutura
+- Preparação, ação e verificação separadas por linha em branco, sem comentários `// Arrange`.
+- Um comportamento por teste. Variações da mesma entrada usam `[Theory]` com `[InlineData]`.
+
+## TestData
+- Uma classe `{Entidade}TestData` com `Create(...)`: todos os parâmetros opcionais, com valores padrão válidos.
+- O teste informa por nome só o parâmetro relevante ao cenário (`OrderTestData.Create(items: [])`).
+- Ids explícitos quando a regra depende deles. O `Id` de entidade, gerado pelo banco, é definido com `WithId(...)`,
+  extensão de teste sobre `BaseEntity` (`Extensions/`). Fora isso, nunca reflection para alterar estado.
+
+## Asserções
+- Rejeição do domínio: `Assert.Throws<DomainException>` e conferir o `Code`, nunca a mensagem.
+- Erro de programação (`InvalidOperationException`, `ArgumentOutOfRangeException`) é verificado pelo tipo.
+
+## Integração
+- O service é obtido por `Services.Get<T>(...)`, do container de DI, com `ICurrentUserProvider` e `TimeProvider`
+  substituídos por stubs.
+- Cada teste tem um customer e um seller padrão (`Customer`, `Seller`), pessoas diferentes. Sem usuário,
+  `Services.Get<T>()` e o `TestData` usam os padrão; anônimo é `Services.Get<T>(null)`, explícito. O usuário é
+  informado quando o papel é o que o teste verifica (`Cancel_AsSeller`, `Ship_WithoutSeller`), e outros usuários são
+  criados explicitamente (`TestData.CustomerAsync()`).
+- Cenários são montados por `TestData` (`TestData.SellerAsync()`, `TestData.ProductAsync(...)`), com parâmetros opcionais
+  e valores padrão válidos, também no Act. Nada de métodos privados de montagem dentro da classe de teste.
+- Verificação: por padrão, pela operação pública de leitura correspondente (`GetByIdAsync` do service). `QueryAsync`
+  (sem tracking, em escopo novo) só para efeitos que nenhuma operação de leitura expõe: versão de concorrência e
+  estado interno (ex.: `SellerId` do produto).
+- Os dados são limpos com Respawn antes de cada teste.
+- Conflito de concorrência é provocado por `BeforeNextWrite`, que roda a requisição concorrente no primeiro ponto de
+  escrita do service testado (interceptor do EF), nunca por chamadas paralelas.
+- Testes de API (`Api/`, herdam `ApiTestBase`) cobrem só a borda: autenticação, autorização, validação dos DTOs,
+  mapeamento de exceções e serialização. Um caso por tipo de exceção; as regras ficam nos testes de service.
+  Organizados por assunto da borda (`AuthenticationTests`, `ValidationTests`), não por controller.

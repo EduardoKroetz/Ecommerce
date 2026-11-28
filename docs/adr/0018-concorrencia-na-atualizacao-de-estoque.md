@@ -1,7 +1,7 @@
 # 0018 - Concorrência na atualização de estoque
 
 ## Status
-Aceito
+Aceito — 2026-11-01
 
 ## Contexto
 O checkout decrementa o estoque de vários produtos, e o cancelamento devolve. O fluxo "ler o produto, calcular em memória, gravar o valor" sofre lost update: com estoque 10, duas compras simultâneas de 2 e 3 unidades leem 10 e gravam 8 e 7, em vez de 5. Duas compras do último item seriam ambas aprovadas. O estoque é um dos dados mais disputados do sistema, e a regra é simples: o saldo não pode ficar negativo. A [0014](0014-dominio-rico-em-entidades-com-invariantes.md) manteve essa regra no banco; esta ADR detalha como.

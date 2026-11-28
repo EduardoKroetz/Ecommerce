@@ -1,7 +1,7 @@
 # 0020 - Unit of Work como ponto único de gravação
 
 ## Status
-Aceito
+Aceito — 2026-11-01
 
 ## Contexto
 Cada método de escrita dos repositórios executava seu próprio `SaveChanges`, e o `Update()` marcava todas as colunas como alteradas. Um comando com vários repositórios salvava várias vezes, e a concorrência otimista ([0019](0019-concorrencia-otimista-nas-transicoes-de-status.md)) geraria conflitos falsos em linhas que não mudaram.

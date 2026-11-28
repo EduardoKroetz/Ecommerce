@@ -1,7 +1,7 @@
 # 0019 - Concorrência otimista nas transições de status
 
 ## Status
-Aceito
+Aceito — 2026-11-01
 
 ## Contexto
 As transições de status leem a entidade, validam em memória e gravam depois, sem confirmar que o status lido ainda vale. Em requisições simultâneas, ganha quem grava por último: dois cancelamentos do mesmo pedido devolvem o estoque em dobro, pagar e cancelar ao mesmo tempo apaga o pagamento ou envia um pedido cujo estoque já voltou, e cancelar dois pedidos da mesma compra grava um `TotalAmount` errado e pode deixar a compra Pending com todos os pedidos cancelados. A [0018](0018-concorrencia-na-atualizacao-de-estoque.md) deixou para cá a decisão de *se* o estoque deve ser devolvido.

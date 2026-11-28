@@ -3,7 +3,7 @@
 ## Status
 Aceito — 2026-10-19
 
-Substitui parcialmente o ADR 0011 (identificação do vendedor), no ponto "comprador não é perfil; qualquer usuário autenticado pode comprar".
+Substitui parcialmente a [0011](0011-identificacao-do-vendedor-via-claim-seller-id.md), no ponto "comprador não é perfil; qualquer usuário autenticado pode comprar".
 
 ## Contexto
 O comprador era representado diretamente pelo `UserId`. Como o vendedor também é um usuário, `UserId` passou a ter dois significados (identidade autenticada e papel de comprador), tornando parâmetros e métodos ambíguos.

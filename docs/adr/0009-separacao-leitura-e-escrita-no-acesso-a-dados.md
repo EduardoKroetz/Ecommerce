@@ -1,7 +1,7 @@
 # 0009 - Separação leitura/escrita no acesso a dados (CQRS leve)
 
 ## Status
-Aceito
+Aceito — 2026-10-08
 
 ## Contexto
 Os métodos de repositório precisam decidir o que recebem e o que retornam.

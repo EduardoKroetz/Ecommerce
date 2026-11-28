@@ -1,7 +1,7 @@
 # 0006 - Mapeamento de DTOs via Expression em vez de método tradicional
 
 ## Status
-Aceito
+Aceito — 2026-10-06
 
 ## Contexto
 As queries de leitura projetam entidades em DTOs. 

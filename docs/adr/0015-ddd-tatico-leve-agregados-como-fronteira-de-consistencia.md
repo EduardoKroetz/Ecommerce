@@ -1,7 +1,9 @@
 # 0015 - DDD tático leve: agregados como fronteira de consistência
 
 ## Status
-Aceito — complementa a [0014](0014-dominio-rico-em-entidades-com-invariantes.md)
+Aceito — 2026-10-24
+
+Complementa a [0014](0014-dominio-rico-em-entidades-com-invariantes.md).
 
 ## Contexto
 A 0014 definiu onde fica o comportamento, mas não a fronteira entre entidades. Na refatoração, comandos passaram a navegar livremente: o cancelamento carregava `order.Purchase.Orders` e devolvia estoque por `item.Product`, sobrescrevendo baixas concorrentes do checkout.

@@ -1,7 +1,9 @@
 # 0011 - Identificação do vendedor via claim `seller_id` no JWT + policy
 
 ## Status
-Parcialmente substituído pelo ADR 0012 "Perfis de papel Customer e Seller sobre User"
+Parcialmente substituído — 2026-10-19
+
+Parcialmente substituído por [0012](0012-perfis-de-papel-customer-e-seller-sobre-user.md), no ponto "comprador não é perfil; qualquer usuário autenticado pode comprar".
 
 ## Contexto
 O sistema passa a operar como marketplace: entidade `Seller` vinculada 1:1 a `User` (índice único em `UserId`), com `SellerId` obrigatório em `Product` e `Order`. Pedidos são single-seller.
