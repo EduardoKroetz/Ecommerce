@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.Application.DTOs.Carts;

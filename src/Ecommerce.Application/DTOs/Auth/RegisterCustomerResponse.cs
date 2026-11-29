@@ -1,4 +1,4 @@
-﻿namespace Ecommerce.Application.DTOs.Auth;
+namespace Ecommerce.Application.DTOs.Auth;
 
 public class RegisterCustomerResponse
 {

@@ -1,4 +1,4 @@
-﻿using Ecommerce.Domain.Exceptions;
+using Ecommerce.Domain.Exceptions;
 
 namespace Ecommerce.Domain.Entities;
 

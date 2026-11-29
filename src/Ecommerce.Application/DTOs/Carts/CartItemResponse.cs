@@ -1,4 +1,4 @@
-﻿namespace Ecommerce.Application.DTOs.Carts;
+namespace Ecommerce.Application.DTOs.Carts;
 
 public class CartItemResponse
 {

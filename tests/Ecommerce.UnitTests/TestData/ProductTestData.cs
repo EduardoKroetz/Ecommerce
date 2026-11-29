@@ -1,4 +1,4 @@
-﻿namespace Ecommerce.UnitTests.TestData;
+namespace Ecommerce.UnitTests.TestData;
 
 public class ProductTestData
 {

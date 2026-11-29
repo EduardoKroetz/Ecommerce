@@ -1,4 +1,4 @@
-﻿using Ecommerce.Application.DTOs;
+using Ecommerce.Application.DTOs;
 using Ecommerce.Application.DTOs.Orders;
 using Ecommerce.Application.Interfaces.Infra;
 using Ecommerce.Application.Interfaces.Repositories;

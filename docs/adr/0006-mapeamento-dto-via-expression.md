@@ -4,7 +4,7 @@
 Aceito — 2026-10-06
 
 ## Contexto
-As queries de leitura projetam entidades em DTOs. 
+As queries de leitura projetam entidades em DTOs.
 O mapeamento pode ser feito por um método C# tradicional (`.Select(p => GetProduct.Map(p))`) ou por uma `Expression` que o EF Core traduz para SQL.
 
 ## Decisão
@@ -18,10 +18,10 @@ _dbContext.Products
     .OrderBy(dto => dto.CreatedAt) // erro: EF não traduz o DTO para SQL
 ```
 
-Inverter a ordem (`OrderBy` antes do `Select`) resolve o erro, 
-mas força o banco a trazer todas as colunas da entidade e exige `Include()` explícito para relacionamentos. 
+Inverter a ordem (`OrderBy` antes do `Select`) resolve o erro,
+mas força o banco a trazer todas as colunas da entidade e exige `Include()` explícito para relacionamentos.
 
-Com `Expression`, o EF traduz o mapeamento inteiro para SQL: a ordem das operações deixa de importar, 
+Com `Expression`, o EF traduz o mapeamento inteiro para SQL: a ordem das operações deixa de importar,
 o banco retorna só as colunas projetadas, e a projeção dispensa `Include` (ao referenciar um campo relacionado, o EF gera o JOIN apenas para aquele campo).
 
 ## Consequências

@@ -1,4 +1,4 @@
-﻿namespace Ecommerce.Domain.Entities;
+namespace Ecommerce.Domain.Entities;
 
 public class ProductCategory : BaseEntity
 {

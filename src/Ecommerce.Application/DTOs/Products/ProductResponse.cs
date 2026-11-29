@@ -1,4 +1,4 @@
-﻿using Ecommerce.Application.DTOs.ProductCategories;
+using Ecommerce.Application.DTOs.ProductCategories;
 
 namespace Ecommerce.Application.DTOs.Products;
 

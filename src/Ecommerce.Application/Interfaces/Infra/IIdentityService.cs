@@ -1,4 +1,4 @@
-﻿using Ecommerce.Domain.Entities;
+using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.Application.Interfaces.Infra;
 

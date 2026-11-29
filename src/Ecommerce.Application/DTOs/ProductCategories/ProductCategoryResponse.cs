@@ -1,4 +1,4 @@
-﻿namespace Ecommerce.Application.DTOs.ProductCategories;
+namespace Ecommerce.Application.DTOs.ProductCategories;
 
 public class ProductCategoryResponse
 {

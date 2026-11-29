@@ -1,4 +1,4 @@
-﻿namespace Ecommerce.Application.Interfaces.Infra;
+namespace Ecommerce.Application.Interfaces.Infra;
 
 public interface ICurrentUserProvider
 {

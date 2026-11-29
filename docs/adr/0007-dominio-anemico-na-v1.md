@@ -6,7 +6,7 @@ Substituído — 2026-10-24
 Substituído por [0014](0014-dominio-rico-em-entidades-com-invariantes.md).
 
 ## Contexto
-O cálculo do total do pedido e a baixa de estoque são regras de negócio. 
+O cálculo do total do pedido e a baixa de estoque são regras de negócio.
 Podem viver em métodos das entidades (domínio rico) ou no controller/serviço (domínio anêmico). Minha preferência de design é por domínio rico.
 
 ## Opções consideradas
@@ -16,7 +16,7 @@ Podem viver em métodos das entidades (domínio rico) ou no controller/serviço 
 ## Decisão
 Na v1, a lógica fica no controller e as entidades são anêmicas — contra a preferência por domínio rico, de forma deliberada.
 
-A v1 é o ponto de partida cru da refatoração planejada para a v2 (monolito → camadas, com domínio de verdade para Pedido e Estoque). 
+A v1 é o ponto de partida cru da refatoração planejada para a v2 (monolito → camadas, com domínio de verdade para Pedido e Estoque).
 Começar anêmico e migrar para rico na v2 é intencional: faz parte de sentir a diferença entre as duas abordagens na prática, em vez de já começar no destino.
 
 ## Consequências

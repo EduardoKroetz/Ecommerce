@@ -1,4 +1,4 @@
-﻿using Ecommerce.Application.DTOs.Carts;
+using Ecommerce.Application.DTOs.Carts;
 using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.Application.Interfaces.Repositories;
