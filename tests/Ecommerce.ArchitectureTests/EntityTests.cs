@@ -16,7 +16,10 @@ public class EntityTests
             .Where(t => !t.IsSubclassOf(typeof(BaseEntity)))
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Every entity inherits BaseEntity (Conventions, \"Entidades\").",
+            fix: "Inherit BaseEntity, which provides the Id. A data type that is not an entity is a struct (OrderItemData).");
     }
 
     [Fact]
@@ -26,7 +29,10 @@ public class EntityTests
             .Where(t => Setters(t).Any(s => s.IsPublic) && Setters(t).Any(s => !s.IsPublic))
             .Select(t => $"{t.Name}: public setters on {string.Join(", ", Setters(t).Where(s => s.IsPublic).Select(s => s.Name[4..]))}");
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "An entity is fully rich or fully anemic: all setters private, or all public (ADR 0014).",
+            fix: "In a rich entity, make the setter private and change the value in the constructor or in an entity method: Update(...) for properties without a rule of their own, a dedicated method when the change has one (Cancel). An anemic entity (pure CRUD) keeps every setter public.");
     }
 
     [Fact]
@@ -36,7 +42,10 @@ public class EntityTests
             .Where(t => t.GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, Type.EmptyTypes) is not { IsPrivate: true })
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Rich entities have a private parameterless constructor, used only by EF (Conventions, \"Entidades\").",
+            fix: "Add private {Entity}() { } // EF, initializing the non-nullable references with null! when needed.");
     }
 
     [Fact]
@@ -59,7 +68,10 @@ public class EntityTests
             }
         }
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Rich entities expose collections as IReadOnlyCollection<T> over a private readonly List<T> field (Conventions, \"Entidades\").",
+            fix: "Declare private readonly List<T> _items = []; and expose public IReadOnlyCollection<T> Items => _items.AsReadOnly();. The collection changes only through entity methods.");
     }
 
     // The setters written in the entity itself (BaseEntity.Id is not one)

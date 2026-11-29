@@ -23,6 +23,7 @@ Projeto `tests/Ecommerce.ArchitectureTests` (xUnit). O NetArchTest.eNhancedEditi
 | Projeto | Separado | Referencia todos os projetos. No `UnitTests`, quebraria "domínio, sem banco" ([0021](0021-estrategia-de-testes.md)). |
 | Biblioteca | NetArchTest.eNhancedEdition | A API do NetArchTest, mantida. |
 | Classificação | Derivada do código, sem lista no teste | Uma entidade nova é verificada sem atualizar nada, e o teste não duplica o `domain-model.md`. |
+| Mensagem de falha | A regra com a fonte, a correção e todas as violações (`ArchitectureAssert`) | O sensor também é guia: quem quebra a regra recebe a correção na hora, sem procurar o guia. |
 
 ### Como o teste classifica
 
@@ -68,7 +69,7 @@ Projeto `tests/Ecommerce.ArchitectureTests` (xUnit). O NetArchTest.eNhancedEditi
 As exceções de uma regra (a navegação pública `Product.Categories`, a pasta `Auth`) ficam no teste, com o comentário apontando o guia que as registra.
 
 ## Consequências
-- ➕ As regras de estrutura falham no `dotnet test`, localmente e no CI, inclusive nas alterações feitas pela IA. A falha lista o que violou.
+- ➕ As regras de estrutura falham no `dotnet test`, localmente e no CI, inclusive nas alterações feitas pela IA. A falha diz a regra, a correção e o que violou.
 - ➕ A classificação derivada verifica entidades, repositórios e DTOs novos sem atualizar o teste.
 - ➖ É teste, não build: o desvio só aparece quando os testes rodam.
 - ➖ A reflexão vê assinaturas, não comportamento: leituras antes da transação, ordem crescente de `ProductId` e `AsNoTracking` só em leitura continuam nos guias e nos testes de integração.

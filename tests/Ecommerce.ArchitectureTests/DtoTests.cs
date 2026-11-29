@@ -24,7 +24,10 @@ public partial class DtoTests
             .Where(t => !SuffixRegex().IsMatch(t.Name))
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "DTOs are named Request (body), Query (query string) or Response (Conventions, \"Nomenclatura de DTOs\").",
+            fix: "Rename to {Action}{Resource}Request, {Action}{Resource}Query or {Resource}Response. PagedResult<T> is the only envelope.");
     }
 
     [Fact]
@@ -34,7 +37,10 @@ public partial class DtoTests
             .Where(t => ForbiddenNameRegex().IsMatch(t.Name))
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "DTO names have no Dto suffix, no Detail variant and no HTTP or read verb (Conventions, \"Nomenclatura de DTOs\").",
+            fix: "Name the input by the business action (CreateProductRequest, never PostProductRequest) and the representation by the resource (ProductResponse, for detail and list). Each operation has its own input, never an Upsert.");
     }
 
     [Fact]
@@ -46,9 +52,12 @@ public partial class DtoTests
             .Where(t => t.Namespace == RootNamespace
                 ? !_rootTypes.Contains(t)
                 : !folders.Contains(t.Namespace![(RootNamespace.Length + 1)..]))
-            .Select(t => t.FullName);
+            .Select(t => t.FullName ?? t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "DTOs live in DTOs/{aggregate root in plural}/; only PagedResult and PaginationQuery are at the root (Conventions, \"Nomenclatura de DTOs\").",
+            fix: "Move the DTO to the folder of its aggregate (DTOs/Orders/), with the namespace matching the folder. Never create Common/ or Shared/.");
     }
 
     [Fact]
@@ -64,7 +73,10 @@ public partial class DtoTests
                 .Select(m => $"{Assemblies.Describe(dto, m)}: method in a response"));
         }
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Responses are only data, with required properties (ADR 0016).",
+            fix: "Mark each property required and move the logic to the projection (Infra/Projections) or to the service.");
     }
 
     private static string Plural(string name) =>

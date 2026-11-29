@@ -13,7 +13,10 @@ public class ServiceTests
             .Where(x => x.Method.GetParameters().Length > MaxParameters)
             .Select(x => Assemblies.Describe(x.Type, x.Method));
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Public service methods take at most 3 parameters (Conventions, \"Services\").",
+            fix: "Group the parameters in an input object: a {Action}{Resource}Request in Application/DTOs.");
     }
 
     [Fact]
@@ -25,6 +28,9 @@ public class ServiceTests
             .Select(x => Assemblies.Describe(x.Type, x.Method))
             .Distinct();
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Repositories, services and controllers do not take a CancellationToken (ADR 0013).",
+            fix: "Remove the parameter. Reads get the request token from ICancellationTokenProvider, inside the repository; writes are never cancelled.");
     }
 }

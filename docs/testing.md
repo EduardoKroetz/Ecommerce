@@ -60,7 +60,9 @@ As peças da infraestrutura dos testes de integração e as armadilhas conhecida
 - Uma classe por assunto (`LayerTests`, `AggregateTests`, `RepositoryTests`), com o comentário apontando o guia da regra.
   Os tipos inspecionados vêm de `Assemblies`.
 - Nome `{Alvo}_{Regra}`: o que é verificado e a regra que cumpre (`Repositories_ExistOnlyForAggregateRoots`).
-- O teste coleta os pontos que violam a regra e verifica com `Assert.Empty`, para a falha listar todos de uma vez.
+- O teste coleta os pontos que violam a regra e verifica com `ArchitectureAssert.NoViolations(violations, rule, fix)`.
+  A falha traz a regra com a fonte, a correção e todos os pontos de uma vez: quem quebra a regra lê ali como corrigir.
+  `rule` diz a regra e termina com o guia ou o ADR entre parênteses; `fix` diz o que fazer, com um exemplo do código.
 - A classificação vem do código, nunca de uma lista no teste: raiz é quem implementa `IAggregateRoot`; entidade rica
   é a que tem todos os setters privados.
 - Exceção a uma regra fica no teste, com o comentário apontando o guia que a registra (`Product.Categories`, no

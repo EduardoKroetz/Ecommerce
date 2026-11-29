@@ -22,7 +22,10 @@ public class LanguageTests
             .Select(x => $"{x.Type.FullName}: {x.Name}")
             .Distinct();
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "The buyer role is Customer, never Buyer (domain-model.md, \"Glossário\").",
+            fix: "Rename to Customer (CustomerId, customerId).");
     }
 
     [Fact]
@@ -33,7 +36,10 @@ public class LanguageTests
             .Where(t => Names(t).Any(n => n.Contains("UserId", StringComparison.OrdinalIgnoreCase)))
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "UserId belongs to the identity: among the entities, only Customer and Seller keep it (ADR 0012).",
+            fix: "Reference the role instead: CustomerId or SellerId, read from ICurrentUserProvider.");
     }
 
     // The type name, its members and the parameters of its methods

@@ -16,7 +16,10 @@ public partial class RepositoryTests
             .Where(m => m.Method.ReturnType != typeof(bool) && m.Method.ReturnType != typeof(Task<bool>))
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Try* methods report an expected failure as a bool (Conventions, \"Nomenclatura de repositórios\").",
+            fix: "Return Task<bool>: true when the operation was applied, false when the condition did not hold (TryDecrementStockAsync). The Try prefix is only for that.");
     }
 
     [Fact]
@@ -27,7 +30,10 @@ public partial class RepositoryTests
             .Where(m => m.Method.Name.Split("For")[0].Contains(Entity(m.Repository), StringComparison.Ordinal))
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Repository methods do not repeat the entity name: the type already says it (Conventions, \"Nomenclatura de repositórios\").",
+            fix: "Drop the entity name: GetByIdAsync in IProductRepository, not GetProductByIdAsync.");
     }
 
     [Fact]
@@ -38,7 +44,10 @@ public partial class RepositoryTests
             .Where(m => m.Method.ReturnType != typeof(void))
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Add, AddRange and Delete only register the change, without I/O (Conventions, ADR 0020).",
+            fix: "Return void. The service saves with IUnitOfWork.SaveChangesAsync.");
     }
 
     [Fact]
@@ -48,7 +57,10 @@ public partial class RepositoryTests
             .Where(m => m.Method.Name.StartsWith("Update", StringComparison.Ordinal))
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Repositories have no Update: tracked entities are written by SaveChanges, only the changed columns (Conventions, ADR 0019).",
+            fix: "Load the entity with GetByIdAsync (with tracking), change it through its methods and call IUnitOfWork.SaveChangesAsync in the service. A bulk change without a rule uses the Bulk prefix (BulkAssignCategoryAsync).");
     }
 
     [Fact]
@@ -59,7 +71,10 @@ public partial class RepositoryTests
             .Where(m => TaskResult(m.Method)?.Namespace != "Ecommerce.Domain.Entities")
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "GetBy* and GetFor* load the entity, to change it (ADR 0009).",
+            fix: "Return Task<Entity?>, loaded with tracking. A read for display is GetDetail* or Search* and returns a DTO.");
     }
 
     [Fact]
@@ -70,7 +85,10 @@ public partial class RepositoryTests
             .Where(m => TaskResult(m.Method)?.Namespace?.StartsWith("Ecommerce.Application.DTOs", StringComparison.Ordinal) != true)
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "GetDetail* and Search* are reads for display: they return a DTO projected in the query (ADR 0009).",
+            fix: "Return the DTO, or PagedResult<DTO>, from a projection in Infra/Projections, with AsNoTracking. To change the entity, use GetBy*.");
     }
 
     [Fact]
@@ -94,7 +112,10 @@ public partial class RepositoryTests
             }
         }
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Methods scoped by role (For{Role}) receive the role id as a required parameter (Conventions, \"Nomenclatura de repositórios\").",
+            fix: "Add customerId or sellerId without a default value and filter by it in the query. The roles are Customer and Seller.");
     }
 
     [Fact]
@@ -104,7 +125,10 @@ public partial class RepositoryTests
             .Where(m => ColumnScopeRegex().IsMatch(m.Method.Name))
             .Select(m => m.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Access scope is a role (For{Role}), never a column filter (Conventions, \"Nomenclatura de repositórios\").",
+            fix: "Rename ByIdAnd{Role}Id to ByIdFor{Role}: GetByIdForCustomerAsync(id, customerId).");
     }
 
     private static IEnumerable<(Type Repository, MethodInfo Method, string Name)> Methods() =>

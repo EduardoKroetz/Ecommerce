@@ -15,7 +15,10 @@ public class LayerTests
             .HaveDependencyOnAny("Ecommerce.Application", "Ecommerce.Infra", "Ecommerce.Api", "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore")
             .GetResult();
 
-        Assert.Empty(FailingTypes(result));
+        ArchitectureAssert.NoViolations(
+            FailingTypes(result),
+            rule: "The Domain depends on nothing: no other layer, EF Core or ASP.NET Core (CLAUDE.md, \"Mapa\").",
+            fix: "Move the dependency out of the Domain: persistence and mapping go to the Infra (AppDbContext), use cases to the Application. Entities use only domain types.");
     }
 
     [Fact]
@@ -26,7 +29,10 @@ public class LayerTests
             .HaveDependencyOnAny("Ecommerce.Infra", "Ecommerce.Api", "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore")
             .GetResult();
 
-        Assert.Empty(FailingTypes(result));
+        ArchitectureAssert.NoViolations(
+            FailingTypes(result),
+            rule: "The Application does not depend on the Infra, the Api, EF Core or ASP.NET Core (ADR 0008).",
+            fix: "Declare an interface in Application/Interfaces (repository, IUnitOfWork, provider) and implement it in the Infra. HTTP concerns stay in the Api.");
     }
 
     [Fact]
@@ -42,15 +48,23 @@ public class LayerTests
                 "Microsoft.EntityFrameworkCore")
             .GetResult();
 
-        Assert.Empty(FailingTypes(result));
+        ArchitectureAssert.NoViolations(
+            FailingTypes(result),
+            rule: "Controllers depend only on the Application services and DTOs (CLAUDE.md, \"Mapa\").",
+            fix: "Call an Application service, which uses the repositories and the unit of work. Receive and return DTOs, never entities.");
     }
 
     [Fact]
     public void DomainInternals_AreVisibleOnlyToInfra()
     {
-        var friends = Assemblies.Domain.GetCustomAttributes<InternalsVisibleToAttribute>().Select(a => a.AssemblyName);
+        var violations = Assemblies.Domain.GetCustomAttributes<InternalsVisibleToAttribute>()
+            .Select(a => a.AssemblyName)
+            .Where(name => name != "Ecommerce.Infra");
 
-        Assert.Equal(["Ecommerce.Infra"], friends);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Only the Infra sees the Domain internals (ADR 0016).",
+            fix: "Remove the InternalsVisibleTo from Ecommerce.Domain.csproj. Cross-aggregate navigations are used only by the Infra queries, and tests use the public API (ADR 0021).");
     }
 
     [Fact]
@@ -70,7 +84,10 @@ public class LayerTests
                 violations.Add($"{contract.Name}: implemented by {implementation.FullName}, expected Ecommerce.Infra.Repositories.{expectedName}");
         }
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Each IXRepository has one implementation, XRepository in Infra/Repositories (ADR 0008).",
+            fix: "Name the interface I{Root}Repository, in Application/Interfaces/Repositories, and implement it once in Ecommerce.Infra.Repositories.{Root}Repository.");
     }
 
     [Fact]
@@ -85,7 +102,10 @@ public class LayerTests
                 || !roots.Contains(t.Name[..^"Projections".Length]))
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Projections are static classes named {Root}Projections, one per aggregate (ADR 0022).",
+            fix: "Make the class static, with static members, named after the aggregate root (OrderProjections), and reference it directly, without DI.");
     }
 
     private static IEnumerable<string> FailingTypes(TestResult result) =>

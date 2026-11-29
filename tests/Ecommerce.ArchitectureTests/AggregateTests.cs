@@ -18,7 +18,10 @@ public class AggregateTests
             .Where(t => !roots.Contains(t.Name[1..^"Repository".Length]))
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Only aggregate roots have a repository (domain-model.md).",
+            fix: "Load and change the entity through the repository and the methods of its root. If the entity is really a root, implement IAggregateRoot and add it to the aggregate map in domain-model.md.");
     }
 
     [Fact]
@@ -40,7 +43,10 @@ public class AggregateTests
             }
         }
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Navigations to another aggregate are internal (ADR 0016).",
+            fix: "Make the navigation internal and reference the other aggregate by its id: commands load it through its repository, and only the Infra queries navigate. A public exception is listed in domain-model.md and in this test.");
     }
 
     [Fact]
@@ -51,7 +57,10 @@ public class AggregateTests
             .Where(t => t.GetConstructors(BindingFlags.Public | BindingFlags.Instance).Length > 0)
             .Select(t => t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Entities inside an aggregate are created by their root (domain-model.md).",
+            fix: "Make the constructor internal and create the entity in a root method (Cart.AddItem) or in the root constructor, from the data it receives (Order from OrderItemData).");
     }
 
     // An entity that is not a root belongs to the root that holds a collection of it (CartItem in Cart.Items)

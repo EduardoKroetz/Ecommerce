@@ -16,7 +16,10 @@ public partial class TestConventionTests
             .Where(x => !TestNameRegex().IsMatch(x.Method.Name) || x.Method.Name.Split('_')[0].EndsWith("Async", StringComparison.Ordinal))
             .Select(x => Assemblies.Describe(x.Type, x.Method));
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "Test names follow {Method}_{Condition}_{Result}, the method without the Async suffix (docs/testing.md).",
+            fix: "Rename, as in Create_WithoutItems_IsRejected or Cancel_WhenShipped_IsRejected. The condition is omitted for the default valid case (Create_StartsAwaitingPayment).");
     }
 
     [Fact]
@@ -38,7 +41,10 @@ public partial class TestConventionTests
                 violations.Add($"{type.Name}.Create: parameters without a default value");
         }
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "{Entity}TestData is static, with a Create(...) whose parameters are all optional (docs/testing.md).",
+            fix: "Make the class static and give every Create parameter a valid default value: the test passes only the parameter relevant to its scenario.");
     }
 
     [Fact]
@@ -47,9 +53,12 @@ public partial class TestConventionTests
         var violations = Assemblies.IntegrationTests.GetTypes()
             .Where(t => t.GetMethods().Any(IsTest))
             .Where(IsMisplacedApiTest)
-            .Select(t => t.FullName);
+            .Select(t => t.FullName ?? t.Name);
 
-        Assert.Empty(violations);
+        ArchitectureAssert.NoViolations(
+            violations,
+            rule: "API tests live in Api/ and inherit ApiTestBase (docs/testing.md).",
+            fix: "Move the class to Ecommerce.IntegrationTests.Api and inherit ApiTestBase. Service tests stay in Services/ and inherit IntegrationTestBase.");
     }
 
     // An API test outside Api/, or a test in Api/ that does not inherit ApiTestBase
