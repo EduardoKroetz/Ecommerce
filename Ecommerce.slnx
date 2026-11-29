@@ -41,6 +41,7 @@
     <File Path="docs/adr/0024-estilo-de-codigo-e-nomenclatura.md" />
     <File Path="docs/adr/0025-apis-proibidas.md" />
     <File Path="docs/adr/0026-sonar-analyzer.md" />
+    <File Path="docs/adr/0027-testes-de-arquitetura.md" />
   </Folder>
   <Folder Name="/src/">
     <File Path="src/BannedSymbols.txt" />
@@ -53,6 +54,7 @@
   <Folder Name="/tests/">
     <File Path="tests/CLAUDE.md" />
     <File Path="tests/.editorconfig" />
+    <Project Path="tests/Ecommerce.ArchitectureTests/Ecommerce.ArchitectureTests.csproj" />
     <Project Path="tests/Ecommerce.IntegrationTests/Ecommerce.IntegrationTests.csproj" />
     <Project Path="tests/Ecommerce.UnitTests/Ecommerce.UnitTests.csproj" Id="22001fa9-f144-4e47-8188-e2b690a66578" />
   </Folder>

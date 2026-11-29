@@ -22,7 +22,7 @@ public class OrderTests
     [Fact]
     public void Create_TotalIsSumOfItemPriceTimesQuantity()
     {
-        var items = new List<OrderItem>
+        var items = new List<OrderItemData>
         {
             new(productId: 1, productName: "Test Product 1", unitPrice: 10.0m, quantity: 2),
             new(productId: 2, productName: "Test Product 2", unitPrice: 20.0m, quantity: 1)
@@ -36,7 +36,7 @@ public class OrderTests
     [Fact]
     public void Create_WithDuplicatedItems_IsRejected()
     {
-        var items = new List<OrderItem>
+        var items = new List<OrderItemData>
         {
             new(productId: 1, productName: "Test Product", unitPrice: 10.0m, quantity: 2),
             new(productId: 1, productName: "Test Product", unitPrice: 10.0m, quantity: 3)
@@ -68,7 +68,7 @@ public class OrderTests
     [Fact]
     public void Create_WithSourceListChangedAfterwards_KeepsItemsAndTotal()
     {
-        var items = new List<OrderItem>
+        var items = new List<OrderItemData>
         {
             new(productId: 1, productName: "Test Product 1", unitPrice: 10.0m, quantity: 2)
         };
@@ -85,16 +85,17 @@ public class OrderTests
     [InlineData(-1)]
     public void CreateOrderItem_WithNonPositiveQuantity_IsRejected(int quantity)
     {
-        var exception = Assert.Throws<DomainException>(() => new OrderItem(productId: 1, productName: "Test Product", unitPrice: 10.0m, quantity));
+        var exception = Assert.Throws<DomainException>(() =>
+            OrderTestData.Create(items: [new(productId: 1, productName: "Test Product", unitPrice: 10.0m, quantity)]));
         Assert.Equal(EDomainExceptionCode.InvalidOrderItemQuantity, exception.Code);
     }
 
     [Fact]
     public void CreateOrderItem_TotalPriceIsUnitPriceTimesQuantity()
     {
-        var orderItem = new OrderItem(productId: 1, productName: "Test Product", unitPrice: 12.50m, quantity: 3);
+        var order = OrderTestData.Create(items: [new(productId: 1, productName: "Test Product", unitPrice: 12.50m, quantity: 3)]);
 
-        Assert.Equal(37.50m, orderItem.TotalPrice);
+        Assert.Equal(37.50m, order.Items.Single().TotalPrice);
     }
 
     [Fact]

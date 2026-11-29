@@ -3,15 +3,15 @@ using Ecommerce.Domain.Exceptions;
 
 namespace Ecommerce.Domain.Entities;
 
-public class Order : BaseEntity
+public class Order : BaseEntity, IAggregateRoot
 {
     private readonly List<OrderItem> _items = [];
 
     private Order() { } // EF
 
-    public Order(int sellerId, IEnumerable<OrderItem> items, DateTime createdAt)
+    public Order(int sellerId, IEnumerable<OrderItemData> items, DateTime createdAt)
     {
-        _items.AddRange(items);
+        _items.AddRange(items.Select(i => new OrderItem(i.ProductId, i.ProductName, i.UnitPrice, i.Quantity)));
 
         if (_items.Count == 0)
             throw new DomainException(EDomainExceptionCode.OrderWithoutItems, "Order must have at least one item.");

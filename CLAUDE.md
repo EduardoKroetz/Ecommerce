@@ -16,6 +16,7 @@ Dependências apontam para dentro: `Api → Application, Infra`, `Infra → Appl
 | `src/Ecommerce.Api` | Controllers, policies de autorização, `GlobalExceptionHandler` e `Program.cs`. |
 | `tests/Ecommerce.UnitTests` | Domínio, sem banco e sem mocks. |
 | `tests/Ecommerce.IntegrationTests` | Services e borda HTTP contra Postgres real (Testcontainers; exige Docker). |
+| `tests/Ecommerce.ArchitectureTests` | Regras de estrutura de todos os projetos, `src` e testes, por reflexão e NetArchTest (ADR 0027). |
 
 ## Comandos
 
@@ -25,6 +26,7 @@ Dependências apontam para dentro: `Api → Application, Infra`, `Infra → Appl
 | Build | `dotnet build` |
 | Testes unitários | `dotnet test tests/Ecommerce.UnitTests` |
 | Testes de integração (Docker ativo) | `dotnet test tests/Ecommerce.IntegrationTests` |
+| Testes de arquitetura | `dotnet test tests/Ecommerce.ArchitectureTests` |
 | Um teste ou uma classe | `dotnet test tests/Ecommerce.IntegrationTests --filter "FullyQualifiedName~OrderServiceTests"` |
 | Banco local | `docker-compose up -d` |
 | API local | `dotnet run --project src/Ecommerce.Api` (referência em `http://localhost:8000/scalar/v1`) |
@@ -55,6 +57,8 @@ O build falha com qualquer aviso do compilador ou dos analisadores (ADR 0023).
 - O build passa sem avisos.
 - Mexeu em services ou repositórios: rode os testes de integração.
 - Mexeu no Domain: rode os testes unitários.
+- Mexeu em código ou em teste: rode os testes de arquitetura (rápidos, sem Docker).
+- Mexeu em código ou em teste: rode os testes de arquitetura (rápidos, sem Docker).
 - Mudou um ponto de escrita de valor desnormalizado, o mapa de agregados ou as exceções conhecidas: atualize
   `docs/domain-model.md`.
 - Uma decisão mudou: crie ou atualize o ADR e o índice em `docs/adr/README.md`.

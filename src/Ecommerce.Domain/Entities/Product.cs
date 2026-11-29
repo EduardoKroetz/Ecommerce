@@ -2,7 +2,7 @@ using Ecommerce.Domain.Exceptions;
 
 namespace Ecommerce.Domain.Entities;
 
-public class Product : BaseEntity
+public class Product : BaseEntity, IAggregateRoot
 {
     public const int NameMaxLength = 100;
     public const int DescriptionMaxLength = 500;

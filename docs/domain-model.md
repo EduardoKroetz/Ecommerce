@@ -46,7 +46,10 @@ As perguntas são lidas em ordem. Quando apontam em sentidos diferentes, a terce
 
 ### Regras
 
+- A raiz implementa `IAggregateRoot`. É o que os testes de arquitetura usam para reconhecê-la (ADR 0027).
 - Só a raiz do agregado tem repositório.
+- As entidades de um agregado nascem pela raiz e não têm construtor público. O `Cart.AddItem` cria o `CartItem`, e o
+  construtor do `Order` cria os `OrderItem` a partir de `OrderItemData`.
 - Entre agregados, a referência é feita pelo id. Comandos não navegam de um agregado para outro.
 - Uma transação altera um agregado. Exceções são listadas em [Exceções conhecidas](#exceções-conhecidas).
 - Navegações entre agregados existem no modelo como `internal` e são usadas apenas nos métodos de consulta dos repositórios da Infra, incluindo as projeções (`Infra/Projections/`). Nem comandos da Application nem métodos de entidade navegam entre agregados.
@@ -54,7 +57,8 @@ As perguntas são lidas em ordem. Quando apontam em sentidos diferentes, a terce
 
 ### Referências por navegação (exceções)
 
-Referências entre agregados que continuam como navegação pública, em vez de `internal`.
+Referências entre agregados que continuam como navegação pública, em vez de `internal`. Cada uma também está na
+lista de exceções do `AggregateTests` (ADR 0027).
 
 | Referência | Motivo |
 |---|---|

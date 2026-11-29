@@ -1,6 +1,6 @@
 namespace Ecommerce.Domain.Entities;
 
-public class ProductCategory : BaseEntity
+public class ProductCategory : BaseEntity, IAggregateRoot
 {
     public const int NameMaxLength = 100;
 

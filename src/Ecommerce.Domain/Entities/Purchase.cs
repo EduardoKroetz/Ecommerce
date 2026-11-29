@@ -4,7 +4,7 @@ using Ecommerce.Domain.Exceptions;
 namespace Ecommerce.Domain.Entities;
 
 // Holds only its own state: rules spanning purchase and orders are orchestrated by the Application (ADR 0014)
-public class Purchase : BaseEntity
+public class Purchase : BaseEntity, IAggregateRoot
 {
     // Cross-aggregate navigation: Infra queries only, never commands or entity methods (domain-model.md)
     private readonly List<Order> _orders = [];

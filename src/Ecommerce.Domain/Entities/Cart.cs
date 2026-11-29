@@ -2,7 +2,7 @@ using Ecommerce.Domain.Exceptions;
 
 namespace Ecommerce.Domain.Entities;
 
-public class Cart : BaseEntity
+public class Cart : BaseEntity, IAggregateRoot
 {
     private Cart() { } // EF
 

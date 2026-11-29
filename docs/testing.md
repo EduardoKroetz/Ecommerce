@@ -53,3 +53,16 @@ As peças da infraestrutura dos testes de integração e as armadilhas conhecida
 - Testes de API (`Api/`, herdam `ApiTestBase`) cobrem só a borda: autenticação, autorização, validação dos DTOs,
   mapeamento de exceções e serialização. Um caso por tipo de exceção; as regras ficam nos testes de service.
   Organizados por assunto da borda (`AuthenticationTests`, `ValidationTests`), não por controller.
+
+## Arquitetura
+- `Ecommerce.ArchitectureTests` verifica as regras de estrutura dos guias em todos os projetos, `src` e testes. A lista
+  das regras está no [ADR 0027](adr/0027-testes-de-arquitetura.md).
+- Uma classe por assunto (`LayerTests`, `AggregateTests`, `RepositoryTests`), com o comentário apontando o guia da regra.
+  Os tipos inspecionados vêm de `Assemblies`.
+- Nome `{Alvo}_{Regra}`: o que é verificado e a regra que cumpre (`Repositories_ExistOnlyForAggregateRoots`).
+- O teste coleta os pontos que violam a regra e verifica com `Assert.Empty`, para a falha listar todos de uma vez.
+- A classificação vem do código, nunca de uma lista no teste: raiz é quem implementa `IAggregateRoot`; entidade rica
+  é a que tem todos os setters privados.
+- Exceção a uma regra fica no teste, com o comentário apontando o guia que a registra (`Product.Categories`, no
+  `domain-model.md`).
+- Regra nova: o teste falha antes num caso que viola a regra. Um teste que nunca falhou pode estar verificando nada.

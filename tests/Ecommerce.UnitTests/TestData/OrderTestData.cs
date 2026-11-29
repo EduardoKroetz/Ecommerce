@@ -2,7 +2,7 @@ namespace Ecommerce.UnitTests.TestData;
 
 public static class OrderTestData
 {
-    public static Order Create(int sellerId = 1, List<OrderItem>? items = null, DateTime createdAt = default)
+    public static Order Create(int sellerId = 1, List<OrderItemData>? items = null, DateTime createdAt = default)
     {
         items ??=
         [

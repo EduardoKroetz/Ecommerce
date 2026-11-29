@@ -3,6 +3,8 @@
 ## Status
 Aceito — 2026-11-11
 
+Complementado pela [0027](0027-testes-de-arquitetura.md) (testes de arquitetura).
+
 ## Contexto
 O projeto não tem testes automatizados no repositório. As refatorações para domínio rico ([0014](0014-dominio-rico-em-entidades-com-invariantes.md), [0015](0015-ddd-tatico-leve-agregados-como-fronteira-de-consistencia.md)) foram validadas por scripts e2e fora do repositório, rodados manualmente: a verificação não é versionada nem roda no CI.
 
