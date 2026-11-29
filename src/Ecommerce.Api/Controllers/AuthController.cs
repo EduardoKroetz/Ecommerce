@@ -8,7 +8,7 @@ namespace Ecommerce.Api.Controllers;
 public class AuthController(AuthService authService) : ControllerBase
 {
     [HttpPost("register/customer")]
-    public async Task<IActionResult> RegisterCustomer([FromBody] RegisterCustomerRequest request)
+    public async Task<IActionResult> RegisterCustomerAsync([FromBody] RegisterCustomerRequest request)
     {
         var response = await authService.RegisterCustomerAsync(request);
 
@@ -16,7 +16,7 @@ public class AuthController(AuthService authService) : ControllerBase
     }
 
     [HttpPost("register/seller")]
-    public async Task<IActionResult> RegisterSeller([FromBody] RegisterSellerRequest request)
+    public async Task<IActionResult> RegisterSellerAsync([FromBody] RegisterSellerRequest request)
     {
         var response = await authService.RegisterSellerAsync(request);
 
@@ -24,7 +24,7 @@ public class AuthController(AuthService authService) : ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login([FromBody] LoginRequest request)
+    public async Task<IActionResult> LoginAsync([FromBody] LoginRequest request)
     {
         var response = await authService.LoginAsync(request);
 

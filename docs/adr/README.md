@@ -33,7 +33,7 @@ As áreas afetadas levam do código ao ADR: antes de mudar um desses pontos, lei
 | [0021](0021-estrategia-de-testes.md) | Aceito — 2026-11-11 | Unitários no domínio, integração nos services contra Postgres real, testes finos na API | `tests/`, `docs/testing.md`, job `test` do CI (`.github/workflows/`) |
 | [0022](0022-projecoes-como-classes-estaticas.md) | Aceito — 2026-11-28 | Projeções como `static class`, referenciadas diretamente, sem DI | `Infra/Projections/`, uso das projeções nos repositórios |
 | [0023](0023-analisadores-no-build-com-aviso-como-erro.md) | Aceito — 2026-11-28 | Analisadores no build, com aviso como erro; formato dos arquivos; exceções registradas com o motivo | `Directory.Build.props`, `.editorconfig` (`[*]` e regras desligadas), `.gitattributes`, `[SuppressMessage]` e `#pragma warning` no código |
-| [0024](0024-estilo-de-codigo-e-nomenclatura.md) | Aceito — 2026-11-29 | Todas as regras de estilo (IDExxxx) como aviso, com a forma preferida e a nomenclatura escolhidas | `.editorconfig` (`[*.cs]`), `tests/.editorconfig` |
+| [0024](0024-estilo-de-codigo-e-nomenclatura.md) | Aceito — 2026-11-29 | Todas as regras de estilo (IDExxxx) como aviso, com a forma preferida e a nomenclatura escolhidas | `.editorconfig` (`[*.cs]`), `tests/.editorconfig`, `SuppressAsyncSuffixInActionNames` (`Program.cs`) |
 | [0025](0025-apis-proibidas.md) | Aceito — 2026-11-29 | APIs proibidas pelo BannedApiAnalyzers, só em `src`, cada uma com a alternativa | `src/Directory.Build.props`, `src/BannedSymbols.txt`, supressão no `UnitOfWork` |
 
 ## Status

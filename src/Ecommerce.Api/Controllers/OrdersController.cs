@@ -11,7 +11,7 @@ namespace Ecommerce.Api.Controllers;
 public class OrdersController(OrderService orderService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetOrders([FromQuery] PaginationQuery query)
+    public async Task<IActionResult> GetOrdersAsync([FromQuery] PaginationQuery query)
     {
         var orders = await orderService.SearchAsync(query);
 
@@ -19,7 +19,7 @@ public class OrdersController(OrderService orderService) : ControllerBase
     }
 
     [HttpGet("{orderId:int}")]
-    public async Task<IActionResult> GetOrderById(int orderId)
+    public async Task<IActionResult> GetOrderByIdAsync(int orderId)
     {
         var order = await orderService.GetByIdAsync(orderId);
 
@@ -27,7 +27,7 @@ public class OrdersController(OrderService orderService) : ControllerBase
     }
 
     [HttpPost("{orderId:int}/cancel")]
-    public async Task<IActionResult> CancelOrder(int orderId)
+    public async Task<IActionResult> CancelOrderAsync(int orderId)
     {
         await orderService.CancelAsync(orderId);
 
@@ -36,7 +36,7 @@ public class OrdersController(OrderService orderService) : ControllerBase
 
     [HttpPost("{orderId:int}/ship")]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> ShipOrder(int orderId)
+    public async Task<IActionResult> ShipOrderAsync(int orderId)
     {
         await orderService.ShipAsync(orderId);
 
@@ -44,7 +44,7 @@ public class OrdersController(OrderService orderService) : ControllerBase
     }
 
     [HttpPost("{orderId:int}/confirm-delivery")]
-    public async Task<IActionResult> ConfirmDelivery(int orderId)
+    public async Task<IActionResult> ConfirmDeliveryAsync(int orderId)
     {
         await orderService.ConfirmDeliveryAsync(orderId);
 

@@ -12,7 +12,7 @@ public class ProductsController(ProductService productService) : ControllerBase
 {
     [HttpGet("{id:int}")]
     [AllowAnonymous]
-    public async Task<IActionResult> GetProductById(int id)
+    public async Task<IActionResult> GetProductByIdAsync(int id)
     {
         var product = await productService.GetByIdAsync(id);
 
@@ -21,7 +21,7 @@ public class ProductsController(ProductService productService) : ControllerBase
 
     [HttpGet]
     [AllowAnonymous]
-    public async Task<IActionResult> GetProducts([FromQuery] SearchProductsQuery query)
+    public async Task<IActionResult> GetProductsAsync([FromQuery] SearchProductsQuery query)
     {
         var products = await productService.SearchAsync(query);
 
@@ -30,19 +30,19 @@ public class ProductsController(ProductService productService) : ControllerBase
 
     [HttpPost]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> CreateProduct([FromBody] CreateProductRequest request)
+    public async Task<IActionResult> CreateProductAsync([FromBody] CreateProductRequest request)
     {
         var product = await productService.CreateAsync(request);
 
         return CreatedAtAction(
-            actionName: nameof(GetProductById),
+            actionName: nameof(GetProductByIdAsync),
             routeValues: new { id = product.Id },
             value: product);
     }
 
     [HttpPut("{id:int}")]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> UpdateProduct(int id, [FromBody] UpdateProductRequest request)
+    public async Task<IActionResult> UpdateProductAsync(int id, [FromBody] UpdateProductRequest request)
     {
         var product = await productService.UpdateAsync(id, request);
 
@@ -51,7 +51,7 @@ public class ProductsController(ProductService productService) : ControllerBase
 
     [HttpPatch("{id:int}/stock")]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> AdjustProductStock(int id, [FromBody] AdjustProductStockRequest request)
+    public async Task<IActionResult> AdjustProductStockAsync(int id, [FromBody] AdjustProductStockRequest request)
     {
         var product = await productService.AdjustStockAsync(id, request);
 
@@ -60,7 +60,7 @@ public class ProductsController(ProductService productService) : ControllerBase
 
     [HttpDelete("{id:int}")]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> DeleteProduct(int id)
+    public async Task<IActionResult> DeleteProductAsync(int id)
     {
         await productService.DeleteAsync(id);
 
@@ -69,7 +69,7 @@ public class ProductsController(ProductService productService) : ControllerBase
 
     [HttpPost("{productId:int}/categories/{productCategoryId:int}")]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> AddProductCategory([FromRoute] int productId, [FromRoute] int productCategoryId)
+    public async Task<IActionResult> AddProductCategoryAsync([FromRoute] int productId, [FromRoute] int productCategoryId)
     {
         await productService.AddCategoryAsync(productId, productCategoryId);
 
@@ -78,7 +78,7 @@ public class ProductsController(ProductService productService) : ControllerBase
 
     [HttpDelete("{productId:int}/categories/{productCategoryId:int}")]
     [Authorize(Policy = Policies.RequireSeller)]
-    public async Task<IActionResult> RemoveProductCategory([FromRoute] int productId, [FromRoute] int productCategoryId)
+    public async Task<IActionResult> RemoveProductCategoryAsync([FromRoute] int productId, [FromRoute] int productCategoryId)
     {
         await productService.RemoveCategoryAsync(productId, productCategoryId);
 

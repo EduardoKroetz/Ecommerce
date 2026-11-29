@@ -18,7 +18,7 @@ public class CartController(CartService cartService) : ControllerBase
     }
 
     [HttpPost("items")]
-    public async Task<IActionResult> AddToCart(AddCartItemRequest request)
+    public async Task<IActionResult> AddToCartAsync(AddCartItemRequest request)
     {
         var cart = await cartService.AddToCartAsync(request);
 
@@ -26,7 +26,7 @@ public class CartController(CartService cartService) : ControllerBase
     }
 
     [HttpDelete("items/{productId:int}")]
-    public async Task<IActionResult> RemoveFromCart(int productId)
+    public async Task<IActionResult> RemoveFromCartAsync(int productId)
     {
         var cart = await cartService.RemoveFromCartAsync(productId);
 
@@ -34,7 +34,7 @@ public class CartController(CartService cartService) : ControllerBase
     }
 
     [HttpPut("items/{productId:int}")]
-    public async Task<IActionResult> UpdateCartItem(int productId, UpdateCartItemRequest request)
+    public async Task<IActionResult> UpdateCartItemAsync(int productId, UpdateCartItemRequest request)
     {
         var cart = await cartService.UpdateCartItemAsync(productId, request);
 

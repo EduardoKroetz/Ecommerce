@@ -117,10 +117,6 @@ dotnet_diagnostic.CS1591.severity = none # Missing XML comment for a public memb
 [src/Ecommerce.Infra/Data/Migrations/**.cs]
 generated_code = true
 
-# Controller actions are named after the HTTP operation, without the Async suffix
-[src/Ecommerce.Api/Controllers/**.cs]
-dotnet_naming_rule.async_methods_end_with_async.severity = none
-
 # Repository queries are translated to SQL by EF Core: the StringComparison overloads are not translatable
 [src/Ecommerce.Infra/Repositories/**.cs]
 dotnet_diagnostic.CA1862.severity = none # StringComparison instead of ToLower/ToUpper to compare

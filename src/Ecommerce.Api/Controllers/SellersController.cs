@@ -11,7 +11,7 @@ namespace Ecommerce.Api.Controllers;
 public class SellersController(OrderService orderService) : ControllerBase
 {
     [HttpGet("me/orders")]
-    public async Task<IActionResult> GetMyOrders([FromQuery] PaginationQuery query)
+    public async Task<IActionResult> GetMyOrdersAsync([FromQuery] PaginationQuery query)
     {
         var orders = await orderService.SearchSellerOrdersAsync(query);
 

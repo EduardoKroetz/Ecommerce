@@ -34,7 +34,8 @@ builder.Services.AddOpenApi(options =>
 });
 
 builder.Services
-    .AddControllers()
+    // Keeps the Async suffix in the action names: CreatedAtAction(nameof(...Async)) must match the method name
+    .AddControllers(options => options.SuppressAsyncSuffixInActionNames = false)
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());

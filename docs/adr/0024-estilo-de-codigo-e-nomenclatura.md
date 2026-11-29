@@ -45,9 +45,11 @@ Todas as regras das categorias Style e CodeQuality são aviso (`dotnet_analyzer_
 | Constante (campo ou local) | PascalCase | `MaxQuantity` |
 | Campo privado | `_camelCase` | `_items` |
 | Parâmetro e variável local | camelCase | `customerId` |
-| Método `async` | Sufixo `Async` | `GetByIdAsync` |
+| Método `async`, inclusive action de controller | Sufixo `Async` | `GetByIdAsync`, `CreateProductAsync` |
 
-As regras de estilo desligadas (IDE0045, IDE0046, IDE0058 e o sufixo `Async` em `tests/` e `Api/Controllers/`) estão na tabela da [0023](0023-analisadores-no-build-com-aviso-como-erro.md), com as dos demais analisadores.
+O ASP.NET remove o `Async` do nome da action por padrão, e o `CreatedAtAction(nameof(...Async))` deixaria de achar a rota. Por isso `SuppressAsyncSuffixInActionNames = false` no `AddControllers` (`Program.cs`): o nome da action é o nome do método. Nenhuma rota usa `[action]`, então as URLs não mudam.
+
+As regras de estilo desligadas (IDE0045, IDE0046, IDE0058 e o sufixo `Async` em `tests/`) estão na tabela da [0023](0023-analisadores-no-build-com-aviso-como-erro.md), com as dos demais analisadores.
 
 ## Consequências
 - ➕ O código tem uma forma só, escrito por quem for; a revisão olha o conteúdo.

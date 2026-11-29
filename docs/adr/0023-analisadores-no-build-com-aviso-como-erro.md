@@ -57,7 +57,7 @@ Todas as regras desligadas do projeto, de qualquer analisador:
 | IDE0045, IDE0046 (`if`/`else` de atribuição ou `return` vira ternário) | Todo o código | Com condição ou ramo longo, o ternário forçado piora a leitura. |
 | IDE0058 (`_ =` no retorno descartado) | Todo o código | Ruído nas chamadas encadeadas do EF e do DI, que retornam o próprio builder. |
 | CA1707 (sublinhado em identificadores) | `tests/` | Os nomes de teste seguem `{Método}_{Condição}_{Resultado}` (`docs/testing.md`). |
-| Sufixo `Async` (IDE1006) | `tests/`, `Api/Controllers/` | Os testes nomeiam o comportamento, sem o sufixo (`docs/testing.md`). As actions são nomeadas pela operação HTTP. |
+| Sufixo `Async` (IDE1006) | `tests/` | Os testes nomeiam o comportamento, sem o sufixo (`docs/testing.md`). |
 | Todas (`generated_code = true`) | `Infra/Data/Migrations/` | Código gerado pelo EF. |
 
 ## Consequências
