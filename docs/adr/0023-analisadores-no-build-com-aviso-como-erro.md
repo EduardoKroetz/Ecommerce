@@ -3,6 +3,8 @@
 ## Status
 Aceito — 2026-11-28
 
+Complementado pela [0024](0024-estilo-de-codigo-e-nomenclatura.md) (estilo de código) e pela [0025](0025-apis-proibidas.md) (APIs proibidas).
+
 ## Contexto
 As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são seguidas se forem lidas e lembradas, por quem programa ou pela IA. Faltam sensores: verificações automáticas que apontam o desvio na hora, sem depender de revisão. O build é o sensor mais barato: roda localmente, no CI e a cada alteração feita pela IA.
 
@@ -12,24 +14,40 @@ As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são segui
 - **Ferramenta externa de análise (Sonar e similares):** feedback só depois do push, fora do ciclo da IA.
 
 ## Decisão
-- `Directory.Build.props` na raiz, aplicado a todos os projetos:
-  - `TreatWarningsAsErrors`: qualquer aviso do compilador ou dos analisadores quebra o build.
-  - `EnforceCodeStyleInBuild`: as regras de estilo (IDExxxx) rodam no build, não só na IDE.
-  - `AnalysisLevel` `10.0-recommended`: o conjunto recomendado dos analisadores do .NET 10 (CAxxxx), como aviso.
-  - `GenerateDocumentationFile`: o compilador analisa os comentários `///`. Sem isso, a IDE0005 (`using` desnecessário) não é reportada no build. Os comentários também alimentam o OpenAPI.
-- Formato dos arquivos no `.editorconfig` (`[*]`): UTF-8 sem BOM, fim de linha LF, indentação com espaços (4 em `.cs`, 2 nos demais), quebra de linha no fim do arquivo e sem espaços no fim das linhas. O LF também é garantido pelo Git (`.gitattributes`), independente do `core.autocrlf` de cada máquina.
-- Estilo de código (IDExxxx): todas as regras das categorias Style e CodeQuality como aviso, no `.editorconfig`. Cada opção escolhe a forma preferida; as escolhas que mudaram o código ou não são o padrão do .NET:
-  - `var` em todo lugar (IDE0007).
-  - Chaves só em bloco multilinha: `if (x) throw ...` de uma linha fica sem chaves (IDE0011).
-  - `=>` em método, operador e função local quando o corpo cabe em uma linha; bloco em construtor (IDE0021 a IDE0027).
-  - Construtor primário quando o construtor só guarda os parâmetros (IDE0290).
-  - Modificador de acesso obrigatório, exceto em membros de interface (IDE0040).
-  - Nomenclatura (IDE1006): `I` em interface; PascalCase em tipos, membros e constantes; `_camelCase` em campo privado; camelCase em parâmetro e variável local; sufixo `Async` em método `async`.
-- O aviso é corrigido. Exceções:
-  - **Regra desligada**, no `.editorconfig`, quando não se aplica ao projeto ou a uma pasta. Cada uma está na tabela abaixo.
-  - **Supressão pontual**, no próprio código, com o motivo: `[SuppressMessage]` com `Justification` para analisadores, `#pragma warning` com comentário para avisos do compilador.
+Qualquer aviso do compilador ou de um analisador quebra o build. Este ADR define o mecanismo e as exceções; o que cada analisador verifica fica no próprio ADR: estilo na [0024](0024-estilo-de-codigo-e-nomenclatura.md), APIs proibidas na [0025](0025-apis-proibidas.md).
+
+### Build
+`Directory.Build.props` na raiz, aplicado a todos os projetos:
+
+| Configuração | Efeito |
+|---|---|
+| `TreatWarningsAsErrors` | Qualquer aviso do compilador ou dos analisadores quebra o build. |
+| `AnalysisLevel` `10.0-recommended` | Liga o conjunto recomendado dos analisadores do .NET 10 (CAxxxx), como aviso. |
+| `EnforceCodeStyleInBuild` | As regras de estilo (IDExxxx) rodam no build, não só na IDE. |
+| `GenerateDocumentationFile` | O compilador analisa os comentários `///`. Sem isso, a IDE0005 (`using` desnecessário) não aparece no build. Os comentários também alimentam o OpenAPI. |
+
+### Formato dos arquivos
+`.editorconfig`, seção `[*]`, para todos os arquivos:
+
+| Item | Valor |
+|---|---|
+| Codificação | UTF-8 sem BOM |
+| Fim de linha | LF. Também garantido pelo Git (`.gitattributes`), independente do `core.autocrlf` de cada máquina. |
+| Indentação | Espaços: 4 em `.cs`, 2 nos demais |
+| Fim do arquivo | Termina com quebra de linha |
+| Fim das linhas | Sem espaços sobrando |
+
+### Exceções
+O aviso é corrigido. Quando a regra não se aplica:
+
+| Exceção | Onde | Como |
+|---|---|---|
+| Regra desligada | `.editorconfig`, no projeto todo ou numa pasta | Entra na tabela abaixo, com o motivo. |
+| Supressão pontual de analisador | No código | `[SuppressMessage]` com `Justification` |
+| Supressão pontual de aviso do compilador | No código | `#pragma warning` com comentário |
 
 ### Regras desligadas
+Todas as regras desligadas do projeto, de qualquer analisador:
 
 | Regra | Onde | Motivo |
 |---|---|---|
@@ -45,10 +63,8 @@ As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são segui
 ## Consequências
 - ➕ Desvios aparecem no build, localmente e no CI, inclusive nas alterações feitas pela IA.
 - ➕ Cada exceção fica registrada com o motivo: na tabela acima ou no ponto suprimido.
-- ➖ Uma atualização do SDK ou do `AnalysisLevel` pode trazer regras novas e quebrar o build.
-- ➖ Uma regra de estilo nova numa atualização do SDK entra como aviso automaticamente, pela severidade por categoria.
-- ➖ O `=>` em uma linha não tem limite de comprimento: um corpo longo vira uma linha longa.
+- ➖ Uma atualização do SDK, do `AnalysisLevel` ou de um analisador pode trazer regras novas e quebrar o build.
 
 ## Gatilho de revisão
-- Regra de estilo que gere mais ruído do que proteção: desligar e registrar na tabela.
+- Regra que gere mais ruído do que proteção: desligar e registrar na tabela.
 - Regra desligada que passe a fazer sentido (ex.: cultura definida no startup).

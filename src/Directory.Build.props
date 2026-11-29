@@ -1,0 +1,10 @@
+<Project>
+  <!-- Imports the root props: the settings there apply here too -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Banned APIs, only in src: the tests need the real clock and the WithId reflection (ADR 0025) -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" /> <!-- Reports RS0030 on any symbol listed in BannedSymbols.txt -->
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" /> <!-- The list of banned symbols, each with the alternative -->
+  </ItemGroup>
+</Project>

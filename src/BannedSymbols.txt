@@ -1,0 +1,70 @@
+// Banned APIs in src (ADR 0025). Format: {documentation comment ID};{alternative}. Each overload is listed
+
+// Current date: TimeProvider (Conventions, Services)
+P:System.DateTime.UtcNow;Use the injected TimeProvider: timeProvider.GetUtcDateTime() (Conventions)
+P:System.DateTime.Now;Use the injected TimeProvider: timeProvider.GetUtcDateTime() (Conventions)
+P:System.DateTime.Today;Use the injected TimeProvider: timeProvider.GetUtcDateTime() (Conventions)
+P:System.DateTimeOffset.UtcNow;Use the injected TimeProvider: timeProvider.GetUtcNow() (Conventions)
+P:System.DateTimeOffset.Now;Use the injected TimeProvider: timeProvider.GetUtcNow() (Conventions)
+
+// No Update()/UpdateRange(): tracked entities are written by SaveChanges, only the changed columns (Conventions)
+M:Microsoft.EntityFrameworkCore.DbSet`1.Update(`0);Tracked entities are written by SaveChanges, without Update (Conventions)
+M:Microsoft.EntityFrameworkCore.DbSet`1.UpdateRange(`0[]);Tracked entities are written by SaveChanges, without UpdateRange (Conventions)
+M:Microsoft.EntityFrameworkCore.DbSet`1.UpdateRange(System.Collections.Generic.IEnumerable{`0});Tracked entities are written by SaveChanges, without UpdateRange (Conventions)
+M:Microsoft.EntityFrameworkCore.DbContext.Update(System.Object);Tracked entities are written by SaveChanges, without Update (Conventions)
+M:Microsoft.EntityFrameworkCore.DbContext.Update``1(``0);Tracked entities are written by SaveChanges, without Update (Conventions)
+M:Microsoft.EntityFrameworkCore.DbContext.UpdateRange(System.Object[]);Tracked entities are written by SaveChanges, without UpdateRange (Conventions)
+M:Microsoft.EntityFrameworkCore.DbContext.UpdateRange(System.Collections.Generic.IEnumerable{System.Object});Tracked entities are written by SaveChanges, without UpdateRange (Conventions)
+
+// Repositories do not save: the service writes through IUnitOfWork.SaveChangesAsync (ADR 0020)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChanges;Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChanges(System.Boolean);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(System.Threading.CancellationToken);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(System.Boolean,System.Threading.CancellationToken);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
+
+// Raw SQL from a string: SQL injection. The interpolated versions turn the values into parameters
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRaw(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Object[]);Use ExecuteSql with an interpolated string: the values become parameters
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRaw(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Collections.Generic.IEnumerable{System.Object});Use ExecuteSql with an interpolated string: the values become parameters
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Threading.CancellationToken);Use ExecuteSqlAsync with an interpolated string: the values become parameters
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Object[]);Use ExecuteSqlAsync with an interpolated string: the values become parameters
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRawAsync(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Collections.Generic.IEnumerable{System.Object},System.Threading.CancellationToken);Use ExecuteSqlAsync with an interpolated string: the values become parameters
+M:Microsoft.EntityFrameworkCore.RelationalQueryableExtensions.FromSqlRaw``1(Microsoft.EntityFrameworkCore.DbSet{``0},System.String,System.Object[]);Use FromSql with an interpolated string: the values become parameters
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.SqlQueryRaw``1(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Object[]);Use SqlQuery with an interpolated string: the values become parameters
+
+// Blocking on async code: holds the request thread. Use await
+M:System.Threading.Tasks.Task.Wait;Use await: blocking holds the request thread
+M:System.Threading.Tasks.Task.Wait(System.Int32);Use await: blocking holds the request thread
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan);Use await: blocking holds the request thread
+M:System.Threading.Tasks.Task.Wait(System.Threading.CancellationToken);Use await: blocking holds the request thread
+M:System.Threading.Tasks.Task.Wait(System.Int32,System.Threading.CancellationToken);Use await: blocking holds the request thread
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan,System.Threading.CancellationToken);Use await: blocking holds the request thread
+P:System.Threading.Tasks.Task`1.Result;Use await: blocking holds the request thread
+M:System.Runtime.CompilerServices.TaskAwaiter.GetResult;Use await: blocking holds the request thread
+M:System.Runtime.CompilerServices.TaskAwaiter`1.GetResult;Use await: blocking holds the request thread
+
+// Output goes through ILogger
+T:System.Console;Use ILogger
+
+// No reflection: state changes go through the entity methods
+M:System.Type.GetProperty(System.String);No reflection: use the entity methods
+M:System.Type.GetProperty(System.String,System.Reflection.BindingFlags);No reflection: use the entity methods
+M:System.Type.GetProperty(System.String,System.Type);No reflection: use the entity methods
+M:System.Type.GetProperty(System.String,System.Type[]);No reflection: use the entity methods
+M:System.Type.GetProperty(System.String,System.Type,System.Type[]);No reflection: use the entity methods
+M:System.Type.GetProperty(System.String,System.Type,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetProperty(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetField(System.String);No reflection: use the entity methods
+M:System.Type.GetField(System.String,System.Reflection.BindingFlags);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Type[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Type[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Int32,System.Type[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Int32,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Type[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Reflection.CallingConventions,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Reflection.Binder,System.Reflection.CallingConventions,System.Type[],System.Reflection.ParameterModifier[]);No reflection: use the entity methods
+T:System.Activator;No reflection: create the object with new

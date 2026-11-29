@@ -38,8 +38,12 @@
     <File Path="docs/adr/0021-estrategia-de-testes.md" />
     <File Path="docs/adr/0022-projecoes-como-classes-estaticas.md" />
     <File Path="docs/adr/0023-analisadores-no-build-com-aviso-como-erro.md" />
+    <File Path="docs/adr/0024-estilo-de-codigo-e-nomenclatura.md" />
+    <File Path="docs/adr/0025-apis-proibidas.md" />
   </Folder>
   <Folder Name="/src/">
+    <File Path="src/BannedSymbols.txt" />
+    <File Path="src/Directory.Build.props" />
     <Project Path="src/Ecommerce.Api/Ecommerce.Api.csproj" />
     <Project Path="src/Ecommerce.Application/Ecommerce.Application.csproj" />
     <Project Path="src/Ecommerce.Domain/Ecommerce.Domain.csproj" />
