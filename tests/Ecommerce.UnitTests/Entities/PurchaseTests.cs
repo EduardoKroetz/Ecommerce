@@ -84,7 +84,7 @@ public class PurchaseTests
     {
         var purchase = PurchaseTestData.CreateWithStatus(EPurchaseStatus.Paid);
 
-        var exception = Assert.Throws<DomainException>(() => purchase.Pay());
+        var exception = Assert.Throws<DomainException>(purchase.Pay);
         Assert.Equal(EDomainExceptionCode.PurchaseAlreadyPaid, exception.Code);
         Assert.Equal(EPurchaseStatus.Paid, purchase.Status);
     }
@@ -94,7 +94,7 @@ public class PurchaseTests
     {
         var purchase = PurchaseTestData.CreateWithStatus(EPurchaseStatus.Cancelled);
 
-        var exception = Assert.Throws<DomainException>(() => purchase.Pay());
+        var exception = Assert.Throws<DomainException>(purchase.Pay);
         Assert.Equal(EDomainExceptionCode.InvalidPurchaseStatus, exception.Code);
         Assert.Equivalent(new { currentStatus = EPurchaseStatus.Cancelled }, exception.Details);
         Assert.Equal(EPurchaseStatus.Cancelled, purchase.Status);
@@ -115,7 +115,7 @@ public class PurchaseTests
     {
         var purchase = PurchaseTestData.CreateWithStatus(EPurchaseStatus.Cancelled);
 
-        var exception = Assert.Throws<DomainException>(() => purchase.Cancel());
+        var exception = Assert.Throws<DomainException>(purchase.Cancel);
         Assert.Equal(EDomainExceptionCode.PurchaseAlreadyCancelled, exception.Code);
         Assert.Equal(EPurchaseStatus.Cancelled, purchase.Status);
     }
@@ -125,7 +125,7 @@ public class PurchaseTests
     {
         var purchase = PurchaseTestData.CreateWithStatus(EPurchaseStatus.Paid);
 
-        var exception = Assert.Throws<DomainException>(() => purchase.Cancel());
+        var exception = Assert.Throws<DomainException>(purchase.Cancel);
         Assert.Equal(EDomainExceptionCode.InvalidPurchaseStatus, exception.Code);
         Assert.Equivalent(new { currentStatus = EPurchaseStatus.Paid }, exception.Details);
         Assert.Equal(EPurchaseStatus.Paid, purchase.Status);

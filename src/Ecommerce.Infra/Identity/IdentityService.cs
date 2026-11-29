@@ -44,7 +44,7 @@ public class IdentityService(UserManager<ApplicationUser> userManager) : IIdenti
     // and the user name is the email. Anything else is not tied to a field (empty key, as in the model validation)
     private static string GetRequestField(string code) => code switch
     {
-        _ when code.StartsWith("Password") => "Password",
+        _ when code.StartsWith("Password", StringComparison.Ordinal) => "Password",
         _ when code.Contains("Email") || code.Contains("UserName") => "Email",
         _ => string.Empty
     };

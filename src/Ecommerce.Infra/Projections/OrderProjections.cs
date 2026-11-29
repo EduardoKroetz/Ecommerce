@@ -4,9 +4,9 @@ using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.Infra.Projections;
 
-internal sealed class OrderProjections
+internal static class OrderProjections
 {
-    public Expression<Func<OrderItem, OrderItemResponse>> ToItemResponse => orderItem => new OrderItemResponse
+    public static Expression<Func<OrderItem, OrderItemResponse>> ToItemResponse => orderItem => new OrderItemResponse
     {
         Id = orderItem.Id,
         ProductId = orderItem.ProductId,
@@ -16,7 +16,7 @@ internal sealed class OrderProjections
         TotalPrice = orderItem.TotalPrice
     };
 
-    public Expression<Func<Order, OrderResponse>> ToResponse => order => new OrderResponse
+    public static Expression<Func<Order, OrderResponse>> ToResponse => order => new OrderResponse
     {
         Id = order.Id,
         PurchaseId = order.PurchaseId,

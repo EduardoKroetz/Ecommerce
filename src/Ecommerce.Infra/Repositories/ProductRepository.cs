@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infra.Repositories;
 
-internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider, ProductProjections productProjections) : IProductRepository
+internal sealed class ProductRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : IProductRepository
 {
     public async Task<PagedResult<ProductResponse>> SearchAsync(SearchProductsQuery query)
     {
@@ -34,7 +34,7 @@ internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvi
 
         return await orderedQuery
             .ThenBy(p => p.Id)
-            .ToPagedResultAsync(productProjections.ToResponse, query, cancellationTokenProvider.Token);
+            .ToPagedResultAsync(ProductProjections.ToResponse, query, cancellationTokenProvider.Token);
     }
 
     public async Task<ProductResponse?> GetDetailByIdAsync(int id)
@@ -42,7 +42,7 @@ internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvi
         return await dbContext.Products
             .AsNoTracking()
             .Where(p => p.Id == id)
-            .Select(productProjections.ToResponse)
+            .Select(ProductProjections.ToResponse)
             .FirstOrDefaultAsync(cancellationTokenProvider.Token);
     }
 
@@ -63,30 +63,15 @@ internal class ProductRepository(AppDbContext dbContext, ICancellationTokenProvi
             .ToListAsync(cancellationTokenProvider.Token);
     }
 
-    public async Task<bool> ExistsAsync(int id)
-    {
-        return await dbContext.Products.AnyAsync(p => p.Id == id, cancellationTokenProvider.Token);
-    }
+    public async Task<bool> ExistsAsync(int id) => await dbContext.Products.AnyAsync(p => p.Id == id, cancellationTokenProvider.Token);
 
-    public async Task<bool> ExistsForSellerAsync(int id, int sellerId)
-    {
-        return await dbContext.Products.AnyAsync(p => p.Id == id && p.SellerId == sellerId, cancellationTokenProvider.Token);
-    }
+    public async Task<bool> ExistsForSellerAsync(int id, int sellerId) => await dbContext.Products.AnyAsync(p => p.Id == id && p.SellerId == sellerId, cancellationTokenProvider.Token);
 
-    public async Task<bool> HasOrdersAsync(int id)
-    {
-        return await dbContext.OrderItems.AnyAsync(oi => oi.ProductId == id, cancellationTokenProvider.Token);
-    }
+    public async Task<bool> HasOrdersAsync(int id) => await dbContext.OrderItems.AnyAsync(oi => oi.ProductId == id, cancellationTokenProvider.Token);
 
-    public void Add(Product product)
-    {
-        dbContext.Products.Add(product);
-    }
+    public void Add(Product product) => dbContext.Products.Add(product);
 
-    public void Delete(Product product)
-    {
-        dbContext.Products.Remove(product);
-    }
+    public void Delete(Product product) => dbContext.Products.Remove(product);
 
     public async Task<bool> TryDecrementStockAsync(int productId, int quantity)
     {

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Ecommerce.Api.Middlewares;
 
 // Turns every exception into a ProblemDetails, so all error responses go through the same writer and JSON options
-public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService, ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
+public partial class GlobalExceptionHandler(IProblemDetailsService problemDetailsService, ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
@@ -36,7 +36,7 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService
         // A handled exception is no longer logged by the middleware (.NET 10): the expected ones (4xx) stay out of
         // the log, the unexpected ones are logged here
         if (problemDetails.Status == StatusCodes.Status500InternalServerError)
-            logger.LogError(exception, "Unhandled exception while processing {Method} {Path}", httpContext.Request.Method, httpContext.Request.Path);
+            LogUnhandledException(logger, exception, httpContext.Request.Method, httpContext.Request.Path);
 
         httpContext.Response.StatusCode = problemDetails.Status!.Value;
 
@@ -47,6 +47,9 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService
             Exception = exception
         });
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Unhandled exception while processing {Method} {Path}")]
+    private static partial void LogUnhandledException(ILogger logger, Exception exception, string method, string path);
 
     private static ProblemDetails CreateProblemDetails(int statusCode, string title, IDictionary<string, object?>? extensions = null)
     {

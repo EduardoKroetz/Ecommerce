@@ -13,10 +13,7 @@ public class OrderService(
     ICurrentUserProvider userProvider,
     IUnitOfWork uow)
 {
-    public async Task<PagedResult<OrderResponse>> SearchAsync(PaginationQuery query)
-    {
-        return await orderRepository.SearchForCustomerAsync(userProvider.CustomerId, query);
-    }
+    public async Task<PagedResult<OrderResponse>> SearchAsync(PaginationQuery query) => await orderRepository.SearchForCustomerAsync(userProvider.CustomerId, query);
 
     public async Task<PagedResult<OrderResponse>> SearchSellerOrdersAsync(PaginationQuery query)
     {

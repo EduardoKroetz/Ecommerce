@@ -8,14 +8,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infra.Repositories;
 
-internal class CartRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider, CartProjections cartProjections) : ICartRepository
+internal sealed class CartRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : ICartRepository
 {
     public async Task<CartResponse?> GetDetailForCustomerAsync(int customerId)
     {
         return await dbContext.Carts
             .AsNoTracking()
             .Where(c => c.CustomerId == customerId)
-            .Select(cartProjections.ToResponse)
+            .Select(CartProjections.ToResponse)
             .FirstOrDefaultAsync(cancellationTokenProvider.Token);
     }
 
@@ -26,8 +26,5 @@ internal class CartRepository(AppDbContext dbContext, ICancellationTokenProvider
             .FirstOrDefaultAsync(c => c.CustomerId == customerId, cancellationTokenProvider.Token);
     }
 
-    public void Add(Cart cart)
-    {
-        dbContext.Carts.Add(cart);
-    }
+    public void Add(Cart cart) => dbContext.Carts.Add(cart);
 }

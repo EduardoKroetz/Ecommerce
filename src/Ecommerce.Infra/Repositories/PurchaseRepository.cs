@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infra.Repositories;
 
-internal class PurchaseRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider, PurchaseProjections purchaseProjections) : IPurchaseRepository
+internal sealed class PurchaseRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : IPurchaseRepository
 {
     public async Task<PagedResult<PurchaseResponse>> SearchForCustomerAsync(int customerId, PaginationQuery query)
     {
@@ -20,7 +20,7 @@ internal class PurchaseRepository(AppDbContext dbContext, ICancellationTokenProv
             .OrderByDescending(p => p.CreatedAt)
             .ThenBy(p => p.Id);
 
-        return await purchaseQuery.ToPagedResultAsync(purchaseProjections.ToResponse, query, cancellationTokenProvider.Token);
+        return await purchaseQuery.ToPagedResultAsync(PurchaseProjections.ToResponse, query, cancellationTokenProvider.Token);
     }
 
     public async Task<PurchaseResponse?> GetDetailByIdForCustomerAsync(int id, int customerId)
@@ -28,7 +28,7 @@ internal class PurchaseRepository(AppDbContext dbContext, ICancellationTokenProv
         return await dbContext.Purchases
             .AsNoTracking()
             .Where(p => p.Id == id && p.CustomerId == customerId)
-            .Select(purchaseProjections.ToResponse)
+            .Select(PurchaseProjections.ToResponse)
             .FirstOrDefaultAsync(cancellationTokenProvider.Token);
     }
 
@@ -44,8 +44,5 @@ internal class PurchaseRepository(AppDbContext dbContext, ICancellationTokenProv
             .FirstOrDefaultAsync(p => p.Id == id && p.CustomerId == customerId, cancellationTokenProvider.Token);
     }
 
-    public void Add(Purchase purchase)
-    {
-        dbContext.Purchases.Add(purchase);
-    }
+    public void Add(Purchase purchase) => dbContext.Purchases.Add(purchase);
 }

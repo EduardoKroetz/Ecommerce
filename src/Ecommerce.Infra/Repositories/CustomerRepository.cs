@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infra.Repositories;
 
-internal class CustomerRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : ICustomerRepository
+internal sealed class CustomerRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : ICustomerRepository
 {
     public async Task<Customer?> GetByUserIdAsync(string userId)
     {
@@ -15,8 +15,5 @@ internal class CustomerRepository(AppDbContext dbContext, ICancellationTokenProv
             .FirstOrDefaultAsync(c => c.UserId == userId, cancellationTokenProvider.Token);
     }
 
-    public void Add(Customer customer)
-    {
-        dbContext.Customers.Add(customer);
-    }
+    public void Add(Customer customer) => dbContext.Customers.Add(customer);
 }

@@ -18,10 +18,7 @@ public class PurchaseService(
     IUnitOfWork uow,
     TimeProvider timeProvider)
 {
-    public async Task<PagedResult<PurchaseResponse>> SearchAsync(PaginationQuery query)
-    {
-        return await purchaseRepository.SearchForCustomerAsync(userProvider.CustomerId, query);
-    }
+    public async Task<PagedResult<PurchaseResponse>> SearchAsync(PaginationQuery query) => await purchaseRepository.SearchForCustomerAsync(userProvider.CustomerId, query);
 
     public async Task<PurchaseResponse> GetByIdAsync(int purchaseId)
     {

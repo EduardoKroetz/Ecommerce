@@ -4,9 +4,9 @@ using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.Infra.Projections;
 
-internal sealed class ProductProjections(ProductCategoryProjections productCategoryProjections)
+internal static class ProductProjections
 {
-    public Expression<Func<Product, ProductResponse>> ToResponse => product => new ProductResponse
+    public static Expression<Func<Product, ProductResponse>> ToResponse => product => new ProductResponse
     {
         Id = product.Id,
         Name = product.Name,
@@ -14,6 +14,6 @@ internal sealed class ProductProjections(ProductCategoryProjections productCateg
         Price = product.Price,
         StockBalance = product.StockBalance,
         CreatedAt = product.CreatedAt,
-        Categories = product.Categories.AsQueryable().Select(productCategoryProjections.ToResponse).ToList()
+        Categories = product.Categories.AsQueryable().Select(ProductCategoryProjections.ToResponse).ToList()
     };
 }

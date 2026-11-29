@@ -9,15 +9,9 @@ namespace Ecommerce.Application.Services;
 
 public class ProductCategoryService(IProductCategoryRepository productCategoryRepository, IUnitOfWork uow)
 {
-    public async Task<PagedResult<ProductCategoryResponse>> SearchAsync(PaginationQuery query)
-    {
-        return await productCategoryRepository.SearchAsync(query);
-    }
+    public async Task<PagedResult<ProductCategoryResponse>> SearchAsync(PaginationQuery query) => await productCategoryRepository.SearchAsync(query);
 
-    public async Task<ProductCategoryResponse> GetByIdAsync(int id)
-    {
-        return await productCategoryRepository.GetDetailByIdAsync(id) ?? throw new NotFoundException("Product category not found.");
-    }
+    public async Task<ProductCategoryResponse> GetByIdAsync(int id) => await productCategoryRepository.GetDetailByIdAsync(id) ?? throw new NotFoundException("Product category not found.");
 
     public async Task<ProductCategoryResponse> CreateAsync(CreateProductCategoryRequest request)
     {

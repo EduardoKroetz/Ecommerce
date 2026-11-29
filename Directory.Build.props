@@ -1,0 +1,9 @@
+<Project>
+  <!-- Applies to every project under this folder (src and tests) -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors> <!-- Any compiler or analyzer warning fails the build -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild> <!-- Runs the code style rules (IDExxxx) in the build, not only in the IDE -->
+    <AnalysisLevel>10.0-recommended</AnalysisLevel> <!-- .NET 10 analyzers (CAxxxx), with the "recommended" set enabled as warnings -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile> <!-- Parses the /// comments: needed by IDE0005 in the build, and feeds them to OpenAPI -->
+  </PropertyGroup>
+</Project>

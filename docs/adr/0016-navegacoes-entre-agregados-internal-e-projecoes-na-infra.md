@@ -1,7 +1,9 @@
 # 0016 - Navegações entre agregados como `internal` e projeções na Infra
 
 ## Status
-Aceito — 2026-10-24
+Parcialmente substituído — 2026-11-28
+
+Parcialmente substituído por [0022](0022-projecoes-como-classes-estaticas.md), no ponto "projeções aninhadas por injeção".
 
 ## Contexto
 A [0015](0015-ddd-tatico-leve-agregados-como-fronteira-de-consistencia.md) proíbe comandos de navegar entre agregados. Removidas as navegações, as projeções de leitura passaram a receber `IQueryable` por parâmetro e repassá-lo entre níveis. Manter as navegações só com convenção não protege: o relationship fixup do EF as preenche sem `Include`, e o código gerado com IA usa qualquer navegação disponível.

@@ -1,5 +1,3 @@
-using Ecommerce.Application.DTOs;
-
 namespace Ecommerce.Application.DTOs.Products;
 
 public class SearchProductsQuery : PaginationQuery

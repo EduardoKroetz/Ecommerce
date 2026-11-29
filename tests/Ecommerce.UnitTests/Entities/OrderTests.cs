@@ -147,7 +147,7 @@ public class OrderTests
     {
         var order = OrderTestData.CreateWithStatus(status);
 
-        var exception = Assert.Throws<DomainException>(() => order.MarkAsPaid());
+        var exception = Assert.Throws<DomainException>(order.MarkAsPaid);
         Assert.Equal(EDomainExceptionCode.InvalidOrderStatus, exception.Code);
         Assert.Equivalent(new { currentStatus = status }, exception.Details);
         Assert.Equal(status, order.Status);
@@ -168,7 +168,7 @@ public class OrderTests
     {
         var order = OrderTestData.CreateWithStatus(EOrderStatus.Cancelled);
 
-        var exception = Assert.Throws<DomainException>(() => order.Cancel());
+        var exception = Assert.Throws<DomainException>(order.Cancel);
         Assert.Equal(EDomainExceptionCode.OrderAlreadyCancelled, exception.Code);
         Assert.Equal(EOrderStatus.Cancelled, order.Status);
     }
@@ -181,7 +181,7 @@ public class OrderTests
     {
         var order = OrderTestData.CreateWithStatus(status);
 
-        var exception = Assert.Throws<DomainException>(() => order.Cancel());
+        var exception = Assert.Throws<DomainException>(order.Cancel);
         Assert.Equal(EDomainExceptionCode.InvalidOrderStatus, exception.Code);
         Assert.Equivalent(new { currentStatus = status }, exception.Details);
         Assert.Equal(status, order.Status);
@@ -206,7 +206,7 @@ public class OrderTests
     {
         var order = OrderTestData.CreateWithStatus(status);
 
-        var exception = Assert.Throws<DomainException>(() => order.Ship());
+        var exception = Assert.Throws<DomainException>(order.Ship);
         Assert.Equal(EDomainExceptionCode.InvalidOrderStatus, exception.Code);
         Assert.Equivalent(new { currentStatus = status }, exception.Details);
         Assert.Equal(status, order.Status);
@@ -231,7 +231,7 @@ public class OrderTests
     {
         var order = OrderTestData.CreateWithStatus(status);
 
-        var exception = Assert.Throws<DomainException>(() => order.ConfirmDelivery());
+        var exception = Assert.Throws<DomainException>(order.ConfirmDelivery);
         Assert.Equal(EDomainExceptionCode.InvalidOrderStatus, exception.Code);
         Assert.Equivalent(new { currentStatus = status }, exception.Details);
         Assert.Equal(status, order.Status);

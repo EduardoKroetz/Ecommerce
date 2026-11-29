@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infra.Repositories;
 
-internal class OrderRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider, OrderProjections orderProjections) : IOrderRepository
+internal sealed class OrderRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : IOrderRepository
 {
     public async Task<PagedResult<OrderResponse>> SearchForCustomerAsync(int customerId, PaginationQuery query)
     {
@@ -18,7 +18,7 @@ internal class OrderRepository(AppDbContext dbContext, ICancellationTokenProvide
             .OrderByDescending(o => o.CreatedAt)
             .ThenBy(o => o.Id);
 
-        return await orderQuery.ToPagedResultAsync(orderProjections.ToResponse, query, cancellationTokenProvider.Token);
+        return await orderQuery.ToPagedResultAsync(OrderProjections.ToResponse, query, cancellationTokenProvider.Token);
     }
 
     public async Task<PagedResult<OrderResponse>> SearchForSellerAsync(int sellerId, PaginationQuery query)
@@ -29,14 +29,14 @@ internal class OrderRepository(AppDbContext dbContext, ICancellationTokenProvide
             .OrderByDescending(o => o.CreatedAt)
             .ThenBy(o => o.Id);
 
-        return await orderQuery.ToPagedResultAsync(orderProjections.ToResponse, query, cancellationTokenProvider.Token);
+        return await orderQuery.ToPagedResultAsync(OrderProjections.ToResponse, query, cancellationTokenProvider.Token);
     }
 
     public async Task<OrderResponse?> GetDetailByIdForCustomerOrSellerAsync(int id, int customerId, int? sellerId)
     {
         return await ForCustomerOrSeller(dbContext.Orders.AsNoTracking(), customerId, sellerId)
             .Where(o => o.Id == id)
-            .Select(orderProjections.ToResponse)
+            .Select(OrderProjections.ToResponse)
             .FirstOrDefaultAsync(cancellationTokenProvider.Token);
     }
 
@@ -66,15 +66,12 @@ internal class OrderRepository(AppDbContext dbContext, ICancellationTokenProvide
             .ToListAsync(cancellationTokenProvider.Token);
     }
 
-    public void AddRange(IEnumerable<Order> orders)
-    {
-        dbContext.Orders.AddRange(orders);
-    }
+    public void AddRange(IEnumerable<Order> orders) => dbContext.Orders.AddRange(orders);
 
     // The buyer lives on the purchase: resolved through the internal navigation, available to Infra queries only
-    private IQueryable<Order> ForCustomer(IQueryable<Order> orders, int customerId) =>
+    private static IQueryable<Order> ForCustomer(IQueryable<Order> orders, int customerId) =>
         orders.Where(o => o.Purchase.CustomerId == customerId);
 
-    private IQueryable<Order> ForCustomerOrSeller(IQueryable<Order> orders, int customerId, int? sellerId) =>
+    private static IQueryable<Order> ForCustomerOrSeller(IQueryable<Order> orders, int customerId, int? sellerId) =>
         orders.Where(o => o.SellerId == sellerId || o.Purchase.CustomerId == customerId);
 }

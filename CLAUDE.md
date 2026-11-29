@@ -40,8 +40,19 @@ Dependências apontam para dentro: `Api → Application, Infra`, `Infra → Appl
 - Antes de mudar uma decisão de arquitetura, ou um ponto de código listado nas áreas afetadas, leia `docs/adr/README.md`
   e o ADR correspondente.
 
+## Avisos do build
+
+O build falha com qualquer aviso do compilador ou dos analisadores (ADR 0023).
+
+- Corrija o aviso. Não contorne a regra só para o build passar.
+- Supressão pontual só quando a regra não se aplica àquele trecho, com o motivo no ponto: `[SuppressMessage]` com
+  `Justification` (analisadores) ou `#pragma warning` com comentário (compilador). Apresente-a ao usuário.
+- Nunca desligue uma regra no `.editorconfig` nem altere o `Directory.Build.props` sem consultar o usuário. Regra desligada
+  entra na tabela da ADR 0023.
+
 ## Definição de pronto
 
+- O build passa sem avisos.
 - Mexeu em services ou repositórios: rode os testes de integração.
 - Mexeu no Domain: rode os testes unitários.
 - Mudou um ponto de escrita de valor desnormalizado, o mapa de agregados ou as exceções conhecidas: atualize

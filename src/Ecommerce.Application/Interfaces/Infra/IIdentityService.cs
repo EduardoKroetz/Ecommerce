@@ -1,5 +1,3 @@
-using Ecommerce.Domain.Entities;
-
 namespace Ecommerce.Application.Interfaces.Infra;
 
 public interface IIdentityService

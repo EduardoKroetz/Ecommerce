@@ -11,3 +11,116 @@ trim_trailing_whitespace = true
 
 [*.cs]
 indent_size = 4
+
+# Code style (IDExxxx): every style and code quality rule is a warning. Each option below picks the preferred form
+dotnet_analyzer_diagnostic.category-Style.severity = warning
+dotnet_analyzer_diagnostic.category-CodeQuality.severity = warning
+
+# var everywhere (IDE0007)
+csharp_style_var_for_built_in_types = true
+csharp_style_var_when_type_is_apparent = true
+csharp_style_var_elsewhere = true
+
+# Namespaces and usings (IDE0161, IDE0065, IDE0130)
+csharp_style_namespace_declarations = file_scoped
+csharp_using_directive_placement = outside_namespace
+dotnet_style_namespace_match_folder = true
+
+# Braces only required on multiline blocks: a single-line if (x) throw ... stays without braces (IDE0011)
+csharp_prefer_braces = when_multiline
+
+# Expression bodies (IDE0021-IDE0027, IDE0053, IDE0061): => when it fits on one line, block for constructors
+csharp_style_expression_bodied_methods = when_on_single_line
+csharp_style_expression_bodied_operators = when_on_single_line
+csharp_style_expression_bodied_local_functions = when_on_single_line
+csharp_style_expression_bodied_constructors = false
+csharp_style_expression_bodied_properties = true
+csharp_style_expression_bodied_indexers = true
+csharp_style_expression_bodied_accessors = true
+csharp_style_expression_bodied_lambdas = true
+
+# Modern constructs (IDE0290, IDE0200, IDE0028, IDE0300-IDE0305, IDE0090)
+csharp_style_prefer_primary_constructors = true
+csharp_style_prefer_method_group_conversion = true
+dotnet_style_prefer_collection_expression = when_types_loosely_match
+csharp_style_implicit_object_creation_when_type_is_apparent = true
+
+# Accessibility modifiers required, except on interface members (IDE0040)
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+
+# No this. qualification (IDE0003, IDE0009) and language keywords instead of BCL type names (IDE0049)
+dotnet_style_qualification_for_field = false
+dotnet_style_qualification_for_property = false
+dotnet_style_qualification_for_method = false
+dotnet_style_qualification_for_event = false
+dotnet_style_predefined_type_for_locals_parameters_members = true
+dotnet_style_predefined_type_for_member_access = true
+
+# Disabled style rules
+dotnet_diagnostic.IDE0045.severity = none # if/else assignment to ternary: a forced ternary hurts readability
+dotnet_diagnostic.IDE0046.severity = none # if/else return to ternary: same reason
+dotnet_diagnostic.IDE0058.severity = none # _ = on discarded return values: noise on the EF and DI fluent calls
+
+# Naming (IDE1006)
+dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_start_with_i.style = prefix_i
+dotnet_naming_rule.interfaces_start_with_i.severity = warning
+
+dotnet_naming_rule.async_methods_end_with_async.symbols = async_methods
+dotnet_naming_rule.async_methods_end_with_async.style = pascal_case_async
+dotnet_naming_rule.async_methods_end_with_async.severity = warning
+
+dotnet_naming_rule.private_fields_are_underscore_camel_case.symbols = private_fields
+dotnet_naming_rule.private_fields_are_underscore_camel_case.style = underscore_camel_case
+dotnet_naming_rule.private_fields_are_underscore_camel_case.severity = warning
+
+dotnet_naming_rule.constants_are_pascal_case.symbols = constants
+dotnet_naming_rule.constants_are_pascal_case.style = pascal_case
+dotnet_naming_rule.constants_are_pascal_case.severity = warning
+
+dotnet_naming_rule.types_and_members_are_pascal_case.symbols = types_and_members
+dotnet_naming_rule.types_and_members_are_pascal_case.style = pascal_case
+dotnet_naming_rule.types_and_members_are_pascal_case.severity = warning
+
+dotnet_naming_rule.parameters_and_locals_are_camel_case.symbols = parameters_and_locals
+dotnet_naming_rule.parameters_and_locals_are_camel_case.style = camel_case
+dotnet_naming_rule.parameters_and_locals_are_camel_case.severity = warning
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.async_methods.applicable_kinds = method, local_function
+dotnet_naming_symbols.async_methods.required_modifiers = async
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_symbols.types_and_members.applicable_kinds = namespace, class, struct, enum, delegate, method, property, event, local_function
+dotnet_naming_symbols.parameters_and_locals.applicable_kinds = parameter, local
+
+dotnet_naming_style.prefix_i.required_prefix = I
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+dotnet_naming_style.pascal_case_async.required_suffix = Async
+dotnet_naming_style.pascal_case_async.capitalization = pascal_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+# Culture: the formatting and casing calls use the current culture, set in one place when the app defines one
+dotnet_diagnostic.CA1305.severity = none # IFormatProvider in ToString/Parse
+dotnet_diagnostic.CA1304.severity = none # CultureInfo in ToLower/ToUpper
+dotnet_diagnostic.CA1311.severity = none # Culture or invariant version in ToLower/ToUpper
+
+# XML documentation is optional: only the comments that exist are checked (CS1570-CS1574 stay on)
+dotnet_diagnostic.CS1591.severity = none # Missing XML comment for a public member
+
+# Code generated by EF Core: not analyzed
+[src/Ecommerce.Infra/Data/Migrations/**.cs]
+generated_code = true
+
+# Controller actions are named after the HTTP operation, without the Async suffix
+[src/Ecommerce.Api/Controllers/**.cs]
+dotnet_naming_rule.async_methods_end_with_async.severity = none
+
+# Repository queries are translated to SQL by EF Core: the StringComparison overloads are not translatable
+[src/Ecommerce.Infra/Repositories/**.cs]
+dotnet_diagnostic.CA1862.severity = none # StringComparison instead of ToLower/ToUpper to compare

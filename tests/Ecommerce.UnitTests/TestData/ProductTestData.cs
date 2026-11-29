@@ -8,8 +8,5 @@ public class ProductTestData
         string description = "Test description",
         decimal price = 10.0m,
         int stockBalance = 100,
-        DateTime createdAt = default)
-    {
-        return new Product(sellerId, name, description, price, stockBalance, createdAt);
-    }
+        DateTime createdAt = default) => new(sellerId, name, description, price, stockBalance, createdAt);
 }

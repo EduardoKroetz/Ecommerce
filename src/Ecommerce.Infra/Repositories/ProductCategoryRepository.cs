@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Infra.Repositories;
 
-internal class ProductCategoryRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider, ProductCategoryProjections productCategoryProjections) : IProductCategoryRepository
+internal sealed class ProductCategoryRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : IProductCategoryRepository
 {
     public async Task<PagedResult<ProductCategoryResponse>> SearchAsync(PaginationQuery query)
     {
@@ -19,7 +19,7 @@ internal class ProductCategoryRepository(AppDbContext dbContext, ICancellationTo
             .OrderBy(pc => pc.Name)
             .ThenBy(pc => pc.Id);
 
-        return await productCategoryQuery.ToPagedResultAsync(productCategoryProjections.ToResponse, query, cancellationTokenProvider.Token);
+        return await productCategoryQuery.ToPagedResultAsync(ProductCategoryProjections.ToResponse, query, cancellationTokenProvider.Token);
     }
 
     public async Task<ProductCategoryResponse?> GetDetailByIdAsync(int id)
@@ -27,22 +27,13 @@ internal class ProductCategoryRepository(AppDbContext dbContext, ICancellationTo
         return await dbContext.ProductCategories
             .AsNoTracking()
             .Where(pc => pc.Id == id)
-            .Select(productCategoryProjections.ToResponse)
+            .Select(ProductCategoryProjections.ToResponse)
             .FirstOrDefaultAsync(cancellationTokenProvider.Token);
     }
 
-    public async Task<ProductCategory?> GetByIdAsync(int id)
-    {
-        return await dbContext.ProductCategories.FindAsync([id], cancellationTokenProvider.Token);
-    }
+    public async Task<ProductCategory?> GetByIdAsync(int id) => await dbContext.ProductCategories.FindAsync([id], cancellationTokenProvider.Token);
 
-    public void Add(ProductCategory productCategory)
-    {
-        dbContext.ProductCategories.Add(productCategory);
-    }
+    public void Add(ProductCategory productCategory) => dbContext.ProductCategories.Add(productCategory);
 
-    public void Delete(ProductCategory productCategory)
-    {
-        dbContext.ProductCategories.Remove(productCategory);
-    }
+    public void Delete(ProductCategory productCategory) => dbContext.ProductCategories.Remove(productCategory);
 }

@@ -17,15 +17,9 @@ public class ProductService(
 {
     private int CurrentSellerId => userProvider.SellerId ?? throw new ForbiddenException("User is not a seller.");
 
-    public async Task<PagedResult<ProductResponse>> SearchAsync(SearchProductsQuery query)
-    {
-        return await productRepository.SearchAsync(query);
-    }
+    public async Task<PagedResult<ProductResponse>> SearchAsync(SearchProductsQuery query) => await productRepository.SearchAsync(query);
 
-    public async Task<ProductResponse> GetByIdAsync(int id)
-    {
-        return await productRepository.GetDetailByIdAsync(id) ?? throw new NotFoundException("Product not found.");
-    }
+    public async Task<ProductResponse> GetByIdAsync(int id) => await productRepository.GetDetailByIdAsync(id) ?? throw new NotFoundException("Product not found.");
 
     public async Task<ProductResponse> CreateAsync(CreateProductRequest request)
     {

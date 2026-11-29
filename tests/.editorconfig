@@ -1,0 +1,4 @@
+[*.cs]
+# Test names follow {Method}_{Condition}_{Result}, without the Async suffix (docs/testing.md)
+dotnet_diagnostic.CA1707.severity = none # Identifiers without underscores
+dotnet_naming_rule.async_methods_end_with_async.severity = none

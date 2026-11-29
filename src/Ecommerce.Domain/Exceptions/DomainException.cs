@@ -1,15 +1,9 @@
 namespace Ecommerce.Domain.Exceptions;
 
-public class DomainException : Exception
+public class DomainException(EDomainExceptionCode code, string message, object? details = null) : Exception(message)
 {
-    public EDomainExceptionCode Code { get; set; }
-    public object? Details { get; set; }
-
-    public DomainException(EDomainExceptionCode code, string message, object? details = null) : base(message)
-    {
-        Code = code;
-        Details = details;
-    }
+    public EDomainExceptionCode Code { get; set; } = code;
+    public object? Details { get; set; } = details;
 }
 
 public enum EDomainExceptionCode

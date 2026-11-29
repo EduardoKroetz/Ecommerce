@@ -4,6 +4,9 @@
     <File Path="docker-compose.yml" />
     <File Path="dotnet-tools.json" />
     <File Path="README.md" />
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path="Directory.Build.props" />
   </Folder>
   <Folder Name="/docs/">
     <File Path="docs/Conventions.md" />
@@ -33,6 +36,8 @@
     <File Path="docs/adr/0019-concorrencia-otimista-nas-transicoes-de-status.md" />
     <File Path="docs/adr/0020-unit-of-work-como-ponto-unico-de-gravacao.md" />
     <File Path="docs/adr/0021-estrategia-de-testes.md" />
+    <File Path="docs/adr/0022-projecoes-como-classes-estaticas.md" />
+    <File Path="docs/adr/0023-analisadores-no-build-com-aviso-como-erro.md" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Ecommerce.Api/Ecommerce.Api.csproj" />
@@ -42,6 +47,7 @@
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests/CLAUDE.md" />
+    <File Path="tests/.editorconfig" />
     <Project Path="tests/Ecommerce.IntegrationTests/Ecommerce.IntegrationTests.csproj" />
     <Project Path="tests/Ecommerce.UnitTests/Ecommerce.UnitTests.csproj" Id="22001fa9-f144-4e47-8188-e2b690a66578" />
   </Folder>

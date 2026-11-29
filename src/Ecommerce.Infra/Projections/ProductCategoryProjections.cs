@@ -4,9 +4,9 @@ using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.Infra.Projections;
 
-internal sealed class ProductCategoryProjections
+internal static class ProductCategoryProjections
 {
-    public Expression<Func<ProductCategory, ProductCategoryResponse>> ToResponse => productCategory => new ProductCategoryResponse
+    public static Expression<Func<ProductCategory, ProductCategoryResponse>> ToResponse => productCategory => new ProductCategoryResponse
     {
         Id = productCategory.Id,
         Name = productCategory.Name

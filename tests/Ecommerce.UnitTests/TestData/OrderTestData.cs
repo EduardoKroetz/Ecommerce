@@ -4,11 +4,11 @@ public static class OrderTestData
 {
     public static Order Create(int sellerId = 1, List<OrderItem>? items = null, DateTime createdAt = default)
     {
-        items ??= new()
-        {
+        items ??=
+        [
             new(productId: 1, productName: "Test Product 1", unitPrice: 10.0m, quantity: 2),
             new(productId: 2, productName: "Test Product 2", unitPrice: 20.0m, quantity: 1)
-        };
+        ];
 
         return new Order(sellerId, items, createdAt);
     }

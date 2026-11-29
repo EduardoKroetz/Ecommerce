@@ -28,20 +28,11 @@ public class Cart : BaseEntity
             item.IncreaseQuantity(quantity);
     }
 
-    public void UpdateItemQuantity(int productId, int quantity)
-    {
-        GetItem(productId).SetQuantity(quantity);
-    }
+    public void UpdateItemQuantity(int productId, int quantity) => GetItem(productId).SetQuantity(quantity);
 
-    public void RemoveItem(int productId)
-    {
-        _items.Remove(GetItem(productId));
-    }
+    public void RemoveItem(int productId) => _items.Remove(GetItem(productId));
 
-    public void Clear()
-    {
-        _items.Clear();
-    }
+    public void Clear() => _items.Clear();
 
     public void EnsureNotEmpty()
     {

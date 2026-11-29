@@ -234,7 +234,7 @@ public class CartTests
     {
         var cart = CartTestData.Create();
 
-        var exception = Assert.Throws<DomainException>(() => cart.EnsureNotEmpty());
+        var exception = Assert.Throws<DomainException>(cart.EnsureNotEmpty);
         Assert.Equal(EDomainExceptionCode.CartEmpty, exception.Code);
     }
 
@@ -244,7 +244,7 @@ public class CartTests
         var cart = CartTestData.Create();
         cart.AddItem(productId: 1, quantity: 1);
 
-        var exception = Record.Exception(() => cart.EnsureNotEmpty());
+        var exception = Record.Exception(cart.EnsureNotEmpty);
 
         Assert.Null(exception);
     }

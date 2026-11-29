@@ -18,10 +18,10 @@ public class JwtTokenService : ITokenService
 
     public JwtTokenService(IConfiguration configuration, TimeProvider timeProvider)
     {
-        var jwtIssuer = configuration["Jwt:Issuer"] ?? throw new ArgumentNullException("JWT Issuer is not configured.");
-        var jwtAudience = configuration["Jwt:Audience"] ?? throw new ArgumentNullException("JWT Audience is not configured.");
-        var jwtKey = configuration["Jwt:Key"] ?? throw new ArgumentNullException("JWT Key is not configured.");
-        var expires = configuration["Jwt:ExpiryInMinutes"] ?? throw new ArgumentNullException("JWT ExpiryInMinutes is not configured.");
+        var jwtIssuer = configuration["Jwt:Issuer"] ?? throw new InvalidOperationException("JWT Issuer is not configured.");
+        var jwtAudience = configuration["Jwt:Audience"] ?? throw new InvalidOperationException("JWT Audience is not configured.");
+        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured.");
+        var expires = configuration["Jwt:ExpiryInMinutes"] ?? throw new InvalidOperationException("JWT ExpiryInMinutes is not configured.");
 
         _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
         _jwtIssuer = jwtIssuer;
