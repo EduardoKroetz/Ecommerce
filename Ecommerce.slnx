@@ -40,6 +40,7 @@
     <File Path="docs/adr/0023-analisadores-no-build-com-aviso-como-erro.md" />
     <File Path="docs/adr/0024-estilo-de-codigo-e-nomenclatura.md" />
     <File Path="docs/adr/0025-apis-proibidas.md" />
+    <File Path="docs/adr/0026-sonar-analyzer.md" />
   </Folder>
   <Folder Name="/src/">
     <File Path="src/BannedSymbols.txt" />

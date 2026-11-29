@@ -59,7 +59,7 @@ var app = builder.Build();
 
 using var scope = app.Services.CreateScope();
 var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-dbContext.Database.Migrate();
+await dbContext.Database.MigrateAsync();
 
 app.UseExceptionHandler();
 
@@ -72,7 +72,7 @@ app.MapControllers();
 
 app.MapOpenApi();
 app.MapScalarApiReference(x => x
-    .AddPreferredSecuritySchemes(["Bearer"])
+    .AddPreferredSecuritySchemes("Bearer")
     .EnablePersistentAuthentication());
 
-app.Run();
+await app.RunAsync();

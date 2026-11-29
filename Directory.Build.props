@@ -6,4 +6,9 @@
     <AnalysisLevel>10.0-recommended</AnalysisLevel> <!-- .NET 10 analyzers (CAxxxx), with the "recommended" set enabled as warnings -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile> <!-- Parses the /// comments: needed by IDE0005 in the build, and feeds them to OpenAPI -->
   </PropertyGroup>
+
+  <!-- Sonar analyzers, src and tests: bugs, code smells and test rules beyond the .NET analyzers (ADR 0026) -->
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" PrivateAssets="all" /> <!-- Without a SonarQube server, the "Sonar way" rules are enabled as warnings -->
+  </ItemGroup>
 </Project>

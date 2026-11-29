@@ -1,6 +1,6 @@
 namespace Ecommerce.UnitTests.TestData;
 
-public class ProductTestData
+public static class ProductTestData
 {
     public static Product Create(
         int sellerId = 1,

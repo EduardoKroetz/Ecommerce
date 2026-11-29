@@ -3,7 +3,7 @@
 ## Status
 Aceito — 2026-11-28
 
-Complementado pela [0024](0024-estilo-de-codigo-e-nomenclatura.md) (estilo de código) e pela [0025](0025-apis-proibidas.md) (APIs proibidas).
+Complementado pela [0024](0024-estilo-de-codigo-e-nomenclatura.md) (estilo de código), pela [0025](0025-apis-proibidas.md) (APIs proibidas) e pela [0026](0026-sonar-analyzer.md) (Sonar Analyzer).
 
 ## Contexto
 As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são seguidas se forem lidas e lembradas, por quem programa ou pela IA. Faltam sensores: verificações automáticas que apontam o desvio na hora, sem depender de revisão. O build é o sensor mais barato: roda localmente, no CI e a cada alteração feita pela IA.
@@ -14,7 +14,7 @@ As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são segui
 - **Ferramenta externa de análise (Sonar e similares):** feedback só depois do push, fora do ciclo da IA.
 
 ## Decisão
-Qualquer aviso do compilador ou de um analisador quebra o build. Este ADR define o mecanismo e as exceções; o que cada analisador verifica fica no próprio ADR: estilo na [0024](0024-estilo-de-codigo-e-nomenclatura.md), APIs proibidas na [0025](0025-apis-proibidas.md).
+Qualquer aviso do compilador ou de um analisador quebra o build. Este ADR define o mecanismo e as exceções; o que cada analisador verifica fica no próprio ADR: estilo na [0024](0024-estilo-de-codigo-e-nomenclatura.md), APIs proibidas na [0025](0025-apis-proibidas.md), Sonar na [0026](0026-sonar-analyzer.md).
 
 ### Build
 `Directory.Build.props` na raiz, aplicado a todos os projetos:
@@ -58,6 +58,8 @@ Todas as regras desligadas do projeto, de qualquer analisador:
 | IDE0058 (`_ =` no retorno descartado) | Todo o código | Ruído nas chamadas encadeadas do EF e do DI, que retornam o próprio builder. |
 | CA1707 (sublinhado em identificadores) | `tests/` | Os nomes de teste seguem `{Método}_{Condição}_{Resultado}` (`docs/testing.md`). |
 | Sufixo `Async` (IDE1006) | `tests/` | Os testes nomeiam o comportamento, sem o sufixo (`docs/testing.md`). |
+| S1144 (membro privado não usado) | `Domain/Entities/` | As entidades ricas têm `private set` que só o EF chama, como as FKs (`CartItem.CartId`). A IDE0051 e a IDE0052 continuam cobrindo método e campo privado sem uso. |
+| S2325, S1764, S1125, S1854, S2971, S1848, S3984, S1656, S3415 | Todo o código | Duplicam uma regra do .NET (CA1822, CS1718, IDE0100, IDE0059, IDE0120, CA1806, CS1717, xUnit2000): fica a do .NET, e o desvio é reportado uma vez só. A correspondência está no `.editorconfig`. |
 | Todas (`generated_code = true`) | `Infra/Data/Migrations/` | Código gerado pelo EF. |
 
 ## Consequências

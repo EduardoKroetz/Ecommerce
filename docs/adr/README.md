@@ -35,6 +35,7 @@ As áreas afetadas levam do código ao ADR: antes de mudar um desses pontos, lei
 | [0023](0023-analisadores-no-build-com-aviso-como-erro.md) | Aceito — 2026-11-28 | Analisadores no build, com aviso como erro; formato dos arquivos; exceções registradas com o motivo | `Directory.Build.props`, `.editorconfig` (`[*]` e regras desligadas), `.gitattributes`, `[SuppressMessage]` e `#pragma warning` no código |
 | [0024](0024-estilo-de-codigo-e-nomenclatura.md) | Aceito — 2026-11-29 | Todas as regras de estilo (IDExxxx) como aviso, com a forma preferida e a nomenclatura escolhidas | `.editorconfig` (`[*.cs]`), `tests/.editorconfig`, `SuppressAsyncSuffixInActionNames` (`Program.cs`) |
 | [0025](0025-apis-proibidas.md) | Aceito — 2026-11-29 | APIs proibidas pelo BannedApiAnalyzers, só em `src`, cada uma com a alternativa | `src/Directory.Build.props`, `src/BannedSymbols.txt`, supressão no `UnitOfWork` |
+| [0026](0026-sonar-analyzer.md) | Aceito — 2026-11-29 | Sonar Analyzer no build, com o preset Sonar way, em `src` e nos testes | `SonarAnalyzer.CSharp` (`Directory.Build.props`), regras Sxxxx no `.editorconfig` |
 
 ## Status
 
