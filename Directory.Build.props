@@ -1,5 +1,5 @@
 <Project>
-  <!-- Applies to every project under this folder (src and tests) -->
+  <!-- Applies to every project under this folder (src, tests and analyzers) -->
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors> <!-- Any compiler or analyzer warning fails the build -->
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild> <!-- Runs the code style rules (IDExxxx) in the build, not only in the IDE -->

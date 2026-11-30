@@ -72,7 +72,7 @@ As exceções de uma regra (a navegação pública `Product.Categories`, a pasta
 - ➕ As regras de estrutura falham no `dotnet test`, localmente e no CI, inclusive nas alterações feitas pela IA. A falha diz a regra, a correção e o que violou.
 - ➕ A classificação derivada verifica entidades, repositórios e DTOs novos sem atualizar o teste.
 - ➖ É teste, não build: o desvio só aparece quando os testes rodam.
-- ➖ A reflexão vê assinaturas, não comportamento: leituras antes da transação, ordem crescente de `ProductId` e `AsNoTracking` só em leitura continuam nos guias e nos testes de integração.
+- ➖ A reflexão vê assinaturas, não comportamento: leituras antes da transação e ordem crescente de `ProductId` continuam nos guias e nos testes de integração. O `AsNoTracking` nos métodos de carga é verificado pelo analisador do projeto ([0028](0028-analisadores-do-projeto.md)).
 - ➖ Algumas regras dependem do prefixo do nome: `GetList*` não é verificado, porque retorna entidade (`GetListByIdsAsync`) ou DTO conforme o caso.
 - ➖ Uma exceção fica em dois lugares, no guia e no teste.
 

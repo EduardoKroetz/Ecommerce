@@ -8,11 +8,13 @@ namespace Ecommerce.Infra.Repositories;
 
 internal sealed class SellerRepository(AppDbContext dbContext, ICancellationTokenProvider cancellationTokenProvider) : ISellerRepository
 {
-    public async Task<Seller?> GetByUserIdAsync(string userId)
+    // Only the id: the login reads it for the token claims, without loading the entity
+    public async Task<int?> GetIdByUserIdAsync(string userId)
     {
         return await dbContext.Sellers
-            .AsNoTracking()
-            .FirstOrDefaultAsync(s => s.UserId == userId, cancellationTokenProvider.Token);
+            .Where(s => s.UserId == userId)
+            .Select(s => (int?)s.Id)
+            .FirstOrDefaultAsync(cancellationTokenProvider.Token);
     }
 
     public void Add(Seller seller) => dbContext.Sellers.Add(seller);

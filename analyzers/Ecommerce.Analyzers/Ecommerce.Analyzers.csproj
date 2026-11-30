@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Project analyzers: rules that depend on context, which neither the banned APIs nor the architecture tests see (ADR 0028) -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework> <!-- The compiler loads analyzers only as netstandard2.0 -->
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules> <!-- Roslyn's own rules for analyzers (RS1xxx, RS2xxx) -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 4.14: older than the SDK compiler (5.9), so the SDK and older IDEs both load the analyzer -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Release tracking: every diagnostic id is listed with its category and severity (RS2008) -->
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+
+</Project>

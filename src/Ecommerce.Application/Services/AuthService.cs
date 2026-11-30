@@ -19,12 +19,12 @@ public class AuthService(
         var user = await identityService.AuthenticateAsync(request.Email, request.Password);
 
         // Every user has a customer (ADR 0012); a missing one is a broken invariant, not a client error
-        var customer = await customerRepository.GetByUserIdAsync(user.Id)
+        var customerId = await customerRepository.GetIdByUserIdAsync(user.Id)
             ?? throw new InvalidOperationException($"User '{user.Id}' has no customer.");
 
-        var seller = await sellerRepository.GetByUserIdAsync(user.Id);
+        var sellerId = await sellerRepository.GetIdByUserIdAsync(user.Id);
 
-        var token = tokenService.GenerateAccessToken(user, customer.Id, seller?.Id);
+        var token = tokenService.GenerateAccessToken(user, customerId, sellerId);
 
         return new LoginResponse
         {

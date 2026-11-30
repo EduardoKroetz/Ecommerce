@@ -3,7 +3,7 @@
 ## Status
 Aceito — 2026-11-28
 
-Complementado pela [0024](0024-estilo-de-codigo-e-nomenclatura.md) (estilo de código), pela [0025](0025-apis-proibidas.md) (APIs proibidas) e pela [0026](0026-sonar-analyzer.md) (Sonar Analyzer).
+Complementado pela [0024](0024-estilo-de-codigo-e-nomenclatura.md) (estilo de código), pela [0025](0025-apis-proibidas.md) (APIs proibidas), pela [0026](0026-sonar-analyzer.md) (Sonar Analyzer) e pela [0028](0028-analisadores-do-projeto.md) (analisadores do projeto).
 
 ## Contexto
 As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são seguidas se forem lidas e lembradas, por quem programa ou pela IA. Faltam sensores: verificações automáticas que apontam o desvio na hora, sem depender de revisão. O build é o sensor mais barato: roda localmente, no CI e a cada alteração feita pela IA.
@@ -14,7 +14,7 @@ As regras do projeto estão nos guias (`CLAUDE.md`, `docs/`), mas só são segui
 - **Ferramenta externa de análise (Sonar e similares):** feedback só depois do push, fora do ciclo da IA.
 
 ## Decisão
-Qualquer aviso do compilador ou de um analisador quebra o build. Este ADR define o mecanismo e as exceções; o que cada analisador verifica fica no próprio ADR: estilo na [0024](0024-estilo-de-codigo-e-nomenclatura.md), APIs proibidas na [0025](0025-apis-proibidas.md), Sonar na [0026](0026-sonar-analyzer.md).
+Qualquer aviso do compilador ou de um analisador quebra o build. Este ADR define o mecanismo e as exceções; o que cada analisador verifica fica no próprio ADR: estilo na [0024](0024-estilo-de-codigo-e-nomenclatura.md), APIs proibidas na [0025](0025-apis-proibidas.md), Sonar na [0026](0026-sonar-analyzer.md), analisadores do projeto na [0028](0028-analisadores-do-projeto.md).
 
 ### Build
 `Directory.Build.props` na raiz, aplicado a todos os projetos:

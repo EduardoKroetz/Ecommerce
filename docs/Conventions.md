@@ -3,6 +3,7 @@
 - Leitura de item: `GetDetailByIdAsync`. Leitura de lista com filtro: `SearchAsync` / `GetListAsync`.
 - Escrita de domínio: `GetByIdAsync`, `Add`, `AddRange`, `Delete` (recebem/retornam entidade). `Add`, `AddRange` e `Delete` são síncronos: só registram a alteração, sem I/O.
 - Validação de existência: `ExistsByNameAsync`.
+- Leitura de um valor, sem carregar a entidade: `Get{Valor}By...` (`GetIdByUserIdAsync`, só o id para o token do login).
 - Operação em lote sem regra: prefixo `Bulk` + verbo de intenção (`BulkAssignCategoryAsync`).
 - Operações que podem falhar por uma condição esperada (não por erro) usam
   prefixo `Try` e retornam `bool`: `TryDecrementStockAsync` → true se aplicou,

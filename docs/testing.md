@@ -68,3 +68,10 @@ As peças da infraestrutura dos testes de integração e as armadilhas conhecida
 - Exceção a uma regra fica no teste, com o comentário apontando o guia que a registra (`Product.Categories`, no
   `domain-model.md`).
 - Regra nova: o teste falha antes num caso que viola a regra. Um teste que nunca falhou pode estar verificando nada.
+
+## Analisadores
+- `Ecommerce.Analyzers.Tests` testa os analisadores do projeto ([ADR 0028](adr/0028-analisadores-do-projeto.md)) com o
+  `Microsoft.CodeAnalysis.Testing`: o código analisado é um texto, e `{|#0:...|}` marca onde o diagnóstico aparece.
+- Os tipos que o analisador procura (EF Core, `BaseEntity`) são declarados no próprio código de teste, sem o pacote real.
+- Por regra: um teste para cada forma que dispara e um para cada caso parecido que não dispara (a leitura que pode usar
+  `AsNoTracking`).

@@ -1,4 +1,5 @@
 using System.Reflection;
+using Ecommerce.Analyzers.Tests;
 using Ecommerce.Api.Controllers;
 using Ecommerce.Application.Services;
 using Ecommerce.Domain.Entities;
@@ -17,10 +18,11 @@ public static class Assemblies
     public static readonly Assembly Api = typeof(OrdersController).Assembly;
     public static readonly Assembly UnitTests = typeof(OrderTestData).Assembly;
     public static readonly Assembly IntegrationTests = typeof(ApiTestBase).Assembly;
+    public static readonly Assembly AnalyzerTests = typeof(NoTrackingInEntityLoadAnalyzerTests).Assembly;
     public static readonly Assembly ArchitectureTests = typeof(Assemblies).Assembly;
 
     public static readonly Assembly[] Source = [Domain, Application, Infra, Api];
-    public static readonly Assembly[] Tests = [UnitTests, IntegrationTests, ArchitectureTests];
+    public static readonly Assembly[] Tests = [UnitTests, IntegrationTests, AnalyzerTests, ArchitectureTests];
 
     public static IEnumerable<Type> Entities =>
         Domain.GetTypes().Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(BaseEntity)));

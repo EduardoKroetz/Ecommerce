@@ -25,6 +25,7 @@
     <ProjectReference Include="..\..\src\Ecommerce.Application\Ecommerce.Application.csproj" />
     <ProjectReference Include="..\..\src\Ecommerce.Domain\Ecommerce.Domain.csproj" />
     <ProjectReference Include="..\..\src\Ecommerce.Infra\Ecommerce.Infra.csproj" />
+    <ProjectReference Include="..\Ecommerce.Analyzers.Tests\Ecommerce.Analyzers.Tests.csproj" />
     <ProjectReference Include="..\Ecommerce.IntegrationTests\Ecommerce.IntegrationTests.csproj" />
     <ProjectReference Include="..\Ecommerce.UnitTests\Ecommerce.UnitTests.csproj" />
   </ItemGroup>

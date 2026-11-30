@@ -4,6 +4,6 @@ namespace Ecommerce.Application.Interfaces.Repositories;
 
 public interface ICustomerRepository
 {
-    Task<Customer?> GetByUserIdAsync(string userId);
+    Task<int?> GetIdByUserIdAsync(string userId);
     void Add(Customer customer);
 }

@@ -43,7 +43,7 @@ Algumas regras dos guias proíbem uma API específica: `DateTime.UtcNow` em vez 
 
 ## Consequências
 - ➕ As regras dos guias que proíbem uma API viram erro de build, com a alternativa na mensagem.
-- ➖ A lista vê o símbolo, não o contexto: regras como "`AsNoTracking` só em leitura" continuam no guia.
+- ➖ A lista vê o símbolo, não o contexto: regras como "`AsNoTracking` só em leitura" ficam para um analisador do projeto ([0028](0028-analisadores-do-projeto.md)).
 - ➖ Uma sobrecarga nova de uma API proibida, numa atualização, passa sem aviso até entrar na lista.
 
 ## Gatilho de revisão

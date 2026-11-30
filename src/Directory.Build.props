@@ -7,4 +7,9 @@
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" /> <!-- Reports RS0030 on any symbol listed in BannedSymbols.txt -->
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" /> <!-- The list of banned symbols, each with the alternative -->
   </ItemGroup>
+
+  <!-- Project analyzers (ECOMxxxx), in every src project (ADR 0028). Loaded as analyzers only: not a runtime dependency -->
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\analyzers\Ecommerce.Analyzers\Ecommerce.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>
