@@ -18,7 +18,7 @@ public class AuthService(
     {
         var user = await identityService.AuthenticateAsync(request.Email, request.Password);
 
-        // Every user has a customer (ADR 0012); a missing one is a broken invariant, not a client error
+        // Every user has a customer (ADR 0015); a missing one is a broken invariant, not a client error
         var customerId = await customerRepository.GetIdByUserIdAsync(user.Id)
             ?? throw new InvalidOperationException($"User '{user.Id}' has no customer.");
 
@@ -78,7 +78,7 @@ public class AuthService(
     // Single creation point for users: every user gets its customer. Must run inside the caller's transaction.
     private async Task<(IUser User, Customer Customer)> CreateUserAsync(string name, string email, string password)
     {
-        // Exception to the unit of work: the user is already saved here, by UserManager (ADR 0020)
+        // Exception to the unit of work: the user is already saved here, by UserManager (ADR 0024)
         var user = await identityService.CreateUserAsync(name, email, password);
 
         var customer = customerService.Create(user.Id);

@@ -1,6 +1,6 @@
 # Ecommerce.IntegrationTests
 
-Testes dos services contra um PostgreSQL real, com a mesma composição de DI de produção. O porquê está na [ADR 0021](../../docs/adr/0021-estrategia-de-testes.md); as regras de escrita, no [testing.md](../../docs/testing.md).
+Testes dos services contra um PostgreSQL real, com a mesma composição de DI de produção. O porquê está na [ADR 0025](../../docs/adr/0025-estrategia-de-testes.md); as regras de escrita, no [testing.md](../../docs/testing.md).
 
 Para rodar, o Docker precisa estar ativo: `dotnet test tests/Ecommerce.IntegrationTests`.
 

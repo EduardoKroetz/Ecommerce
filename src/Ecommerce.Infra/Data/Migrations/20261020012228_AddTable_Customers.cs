@@ -11,7 +11,7 @@ namespace Ecommerce.Infra.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            // 1. Customers: one per user (ADR 0012)
+            // 1. Customers: one per user (ADR 0015)
             migrationBuilder.CreateTable(
                 name: "Customers",
                 columns: table => new

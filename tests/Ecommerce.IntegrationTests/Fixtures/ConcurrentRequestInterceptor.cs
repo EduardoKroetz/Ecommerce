@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 namespace Ecommerce.IntegrationTests.Fixtures;
 
 // Runs a concurrent request at the first write point of the next operation: it commits between the service's
-// reads and its writes, the same window as two real requests (ADR 0021)
+// reads and its writes, the same window as two real requests (ADR 0025)
 public sealed class ConcurrentRequestInterceptor : IDbTransactionInterceptor, ISaveChangesInterceptor
 {
     private Func<Task>? _pendingRequest;

@@ -10,14 +10,14 @@ Dependências apontam para dentro: `Api → Application, Infra`, `Infra → Appl
 
 | Projeto | Responsabilidade |
 |---|---|
-| `src/Ecommerce.Domain` | Entidades, enums e exceptions. Não depende de nada. `InternalsVisibleTo` só para a Infra (ADR 0016). |
+| `src/Ecommerce.Domain` | Entidades, enums e exceptions. Não depende de nada. `InternalsVisibleTo` só para a Infra (ADR 0019). |
 | `src/Ecommerce.Application` | Services (casos de uso), DTOs, policies e as interfaces que a Infra implementa (repositórios, UoW, usuário atual). |
 | `src/Ecommerce.Infra` | EF Core (`AppDbContext`, migrations, UoW), repositórios, projeções de leitura, Identity e JWT. |
 | `src/Ecommerce.Api` | Controllers, policies de autorização, `GlobalExceptionHandler` e `Program.cs`. |
-| `analyzers/Ecommerce.Analyzers` | Analisadores do projeto (`ECOMxxxx`), para regras que dependem do contexto. Ferramenta de build: rodam no build de `src`, sem virar dependência (ADR 0028). |
+| `analyzers/Ecommerce.Analyzers` | Analisadores do projeto (`ECOMxxxx`), para regras que dependem do contexto. Ferramenta de build: rodam no build de `src`, sem virar dependência (ADR 0033). |
 | `tests/Ecommerce.UnitTests` | Domínio, sem banco e sem mocks. |
 | `tests/Ecommerce.IntegrationTests` | Services e borda HTTP contra Postgres real (Testcontainers; exige Docker). |
-| `tests/Ecommerce.ArchitectureTests` | Regras de estrutura de todos os projetos, `src` e testes, por reflexão e NetArchTest (ADR 0027). |
+| `tests/Ecommerce.ArchitectureTests` | Regras de estrutura de todos os projetos, `src` e testes, por reflexão e NetArchTest (ADR 0032). |
 | `tests/Ecommerce.Analyzers.Tests` | Analisadores do projeto, sobre código de teste em texto. |
 
 ## Comandos
@@ -44,16 +44,19 @@ Dependências apontam para dentro: `Api → Application, Infra`, `Infra → Appl
 - Antes de escrever ou alterar teste, leia `docs/testing.md`.
 - Antes de mudar uma decisão de arquitetura, ou um ponto de código listado nas áreas afetadas, leia `docs/adr/README.md`
   e o ADR correspondente.
+- Antes de escrever ou reescrever um ADR, leia `docs/adr/0000-modelo.md`.
+- Antes de ligar, desligar ou mudar uma regra de um sensor (`.editorconfig`, APIs proibidas, testes de arquitetura,
+  analisadores do projeto), leia `docs/quality.md`.
 
 ## Avisos do build
 
-O build falha com qualquer aviso do compilador ou dos analisadores (ADR 0023).
+O build falha com qualquer aviso do compilador ou dos analisadores (ADR 0027).
 
 - Corrija o aviso. Não contorne a regra só para o build passar.
 - Supressão pontual só quando a regra não se aplica àquele trecho, com o motivo no ponto: `[SuppressMessage]` com
   `Justification` (analisadores) ou `#pragma warning` com comentário (compilador). Apresente-a ao usuário.
 - Nunca desligue uma regra no `.editorconfig` nem altere o `Directory.Build.props` sem consultar o usuário. Regra desligada
-  entra na tabela da ADR 0023.
+  entra na tabela de regras desligadas do `docs/quality.md`.
 
 ## Definição de pronto
 

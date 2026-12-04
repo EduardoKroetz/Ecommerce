@@ -14,7 +14,7 @@ using Testcontainers.PostgreSql;
 
 namespace Ecommerce.IntegrationTests.Fixtures;
 
-// One Postgres container, one service provider and, for the API tests, one host for the whole suite (ADR 0021)
+// One Postgres container, one service provider and, for the API tests, one host for the whole suite (ADR 0025)
 public class DatabaseFixture : IAsyncLifetime
 {
     // Same major version as production (Neon)

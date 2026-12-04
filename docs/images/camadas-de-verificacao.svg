@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="100%" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Camadas de verificação do projeto</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="700" fill="#ffffff"/>
+
+  <!-- Eixo: para cima, mais lento e específico; para baixo, mais cedo e amplo -->
+  <line x1="44" y1="548" x2="44" y2="52" stroke="#6b7280" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="26" y="170" transform="rotate(-90 26 170)" text-anchor="middle" font-size="13" fill="#374151">mais lento, caro e específico</text>
+  <text x="26" y="430" transform="rotate(-90 26 430)" text-anchor="middle" font-size="13" fill="#374151">mais cedo, barato e amplo</text>
+
+  <!-- Faixas, de cima para baixo -->
+  <g stroke="#ffffff" stroke-width="3">
+    <polygon points="360,40 440,40 481.43,114.29 318.57,114.29" fill="#fbbf24"/>
+    <polygon points="318.57,114.29 481.43,114.29 522.86,188.57 277.14,188.57" fill="#047857"/>
+    <polygon points="277.14,188.57 522.86,188.57 564.29,262.86 235.71,262.86" fill="#059669"/>
+    <polygon points="235.71,262.86 564.29,262.86 605.71,337.14 194.29,337.14" fill="#7c3aed"/>
+    <polygon points="194.29,337.14 605.71,337.14 647.14,411.43 152.86,411.43" fill="#3b82f6"/>
+    <polygon points="152.86,411.43 647.14,411.43 688.57,485.71 111.43,485.71" fill="#2563eb"/>
+    <polygon points="111.43,485.71 688.57,485.71 730,560 70,560" fill="#1e40af"/>
+  </g>
+
+  <!-- Nome de cada camada -->
+  <g text-anchor="middle" font-size="17" font-weight="600">
+    <text x="400" y="83" fill="#1f2937">Revisão</text>
+    <text x="400" y="157" fill="#ffffff">Integração</text>
+    <text x="400" y="231" fill="#ffffff">Unitários</text>
+    <text x="400" y="306" fill="#ffffff">Arquitetura</text>
+    <text x="400" y="380" fill="#ffffff">Analisadores</text>
+    <text x="400" y="454" fill="#ffffff">Compilador</text>
+    <text x="400" y="529" fill="#ffffff">Design</text>
+  </g>
+
+  <!-- Ligações até as anotações -->
+  <g stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="469" y1="77" x2="760" y2="77"/>
+    <line x1="510" y1="151" x2="760" y2="151"/>
+    <line x1="552" y1="226" x2="760" y2="226"/>
+    <line x1="593" y1="300" x2="760" y2="300"/>
+    <line x1="634" y1="374" x2="760" y2="374"/>
+    <line x1="676" y1="449" x2="760" y2="449"/>
+    <line x1="717" y1="523" x2="760" y2="523"/>
+  </g>
+
+  <!-- O que cada camada pega e quando avisa -->
+  <g font-size="15" fill="#111827">
+    <text x="770" y="74">julgamento: a solução faz sentido?</text>
+    <text x="770" y="148">banco, transação, concorrência, API</text>
+    <text x="770" y="223">regras do domínio</text>
+    <text x="770" y="297">camadas, agregados, nomes, assinaturas</text>
+    <text x="770" y="371">estilo, plataforma, Sonar, APIs proibidas, ECOM</text>
+    <text x="770" y="446">tipos, nulabilidade, erros da linguagem</text>
+    <text x="770" y="520">private set, construtor e navegação internal</text>
+  </g>
+  <g font-size="13" fill="#6b7280">
+    <text x="770" y="93">quando: depois do código pronto</text>
+    <text x="770" y="167">quando: dotnet test, com Docker</text>
+    <text x="770" y="242">quando: dotnet test</text>
+    <text x="770" y="316">quando: dotnet test</text>
+    <text x="770" y="390">quando: na IDE e no build</text>
+    <text x="770" y="465">quando: na IDE e no build</text>
+    <text x="770" y="539">quando: ao escrever (o erro nem compila)</text>
+  </g>
+
+  <!-- Guias: fora da pirâmide, antes de tudo -->
+  <rect x="70" y="585" width="660" height="54" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="400" y="607" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Guias: CLAUDE.md, Conventions, domain-model, ADRs, testing.md</text>
+  <text x="400" y="627" text-anchor="middle" font-size="13" fill="#4b5563">não detectam nada: ensinam a acertar de primeira</text>
+  <line x1="730" y1="612" x2="760" y2="612" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="770" y="609" font-size="15" fill="#111827">antes de todas as camadas</text>
+  <text x="770" y="628" font-size="13" fill="#6b7280">quando: antes de escrever o código</text>
+
+  <!-- Legenda -->
+  <g font-size="13" fill="#374151">
+    <rect x="70" y="664" width="16" height="16" rx="3" fill="#2563eb"/>
+    <text x="94" y="677">Estática: sem executar o código</text>
+    <rect x="330" y="664" width="16" height="16" rx="3" fill="#7c3aed"/>
+    <text x="354" y="677">Estrutura, verificada em teste</text>
+    <rect x="580" y="664" width="16" height="16" rx="3" fill="#059669"/>
+    <text x="604" y="677">Dinâmica: executa o código</text>
+    <rect x="820" y="664" width="16" height="16" rx="3" fill="#fbbf24"/>
+    <text x="844" y="677">Julgamento: pessoa ou IA</text>
+  </g>
+</svg>

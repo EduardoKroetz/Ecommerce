@@ -1,4 +1,4 @@
-// Banned APIs in src (ADR 0025). Format: {documentation comment ID};{alternative}. Each overload is listed
+// Banned APIs in src (ADR 0030). Format: {documentation comment ID};{alternative}. Each overload is listed
 
 // Current date: TimeProvider (Conventions, Services)
 P:System.DateTime.UtcNow;Use the injected TimeProvider: timeProvider.GetUtcDateTime() (Conventions)
@@ -16,11 +16,11 @@ M:Microsoft.EntityFrameworkCore.DbContext.Update``1(``0);Tracked entities are wr
 M:Microsoft.EntityFrameworkCore.DbContext.UpdateRange(System.Object[]);Tracked entities are written by SaveChanges, without UpdateRange (Conventions)
 M:Microsoft.EntityFrameworkCore.DbContext.UpdateRange(System.Collections.Generic.IEnumerable{System.Object});Tracked entities are written by SaveChanges, without UpdateRange (Conventions)
 
-// Repositories do not save: the service writes through IUnitOfWork.SaveChangesAsync (ADR 0020)
-M:Microsoft.EntityFrameworkCore.DbContext.SaveChanges;Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
-M:Microsoft.EntityFrameworkCore.DbContext.SaveChanges(System.Boolean);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
-M:Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(System.Threading.CancellationToken);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
-M:Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(System.Boolean,System.Threading.CancellationToken);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0020)
+// Repositories do not save: the service writes through IUnitOfWork.SaveChangesAsync (ADR 0024)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChanges;Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0024)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChanges(System.Boolean);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0024)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(System.Threading.CancellationToken);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0024)
+M:Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(System.Boolean,System.Threading.CancellationToken);Save through IUnitOfWork.SaveChangesAsync, called by the service (ADR 0024)
 
 // Raw SQL from a string: SQL injection. The interpolated versions turn the values into parameters
 M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRaw(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Object[]);Use ExecuteSql with an interpolated string: the values become parameters

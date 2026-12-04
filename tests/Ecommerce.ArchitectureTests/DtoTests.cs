@@ -5,7 +5,7 @@ using Ecommerce.Application.DTOs;
 
 namespace Ecommerce.ArchitectureTests;
 
-// DTO naming and shape (Conventions, "Nomenclatura de DTOs"; ADR 0016)
+// DTO naming and shape (Conventions, "Nomenclatura de DTOs"; ADR 0020)
 public partial class DtoTests
 {
     private const string RootNamespace = "Ecommerce.Application.DTOs";
@@ -75,7 +75,7 @@ public partial class DtoTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Responses are only data, with required properties (ADR 0016).",
+            rule: "Responses are only data, with required properties (ADR 0020).",
             fix: "Mark each property required and move the logic to the projection (Infra/Projections) or to the service.");
     }
 

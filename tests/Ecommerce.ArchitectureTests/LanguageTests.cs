@@ -3,7 +3,7 @@ using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.ArchitectureTests;
 
-// Ubiquitous language (domain-model.md, "Glossário"; ADR 0012)
+// Ubiquitous language (domain-model.md, "Glossário"; ADR 0015)
 public class LanguageTests
 {
     private const BindingFlags AllMembers =
@@ -38,7 +38,7 @@ public class LanguageTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "UserId belongs to the identity: among the entities, only Customer and Seller keep it (ADR 0012).",
+            rule: "UserId belongs to the identity: among the entities, only Customer and Seller keep it (ADR 0015).",
             fix: "Reference the role instead: CustomerId or SellerId, read from ICurrentUserProvider.");
     }
 

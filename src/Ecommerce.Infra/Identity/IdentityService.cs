@@ -25,7 +25,7 @@ public class IdentityService(UserManager<ApplicationUser> userManager) : IIdenti
             Email = email,
         };
 
-        // Exception to the unit of work: UserManager runs its own SaveChanges (ADR 0020)
+        // Exception to the unit of work: UserManager runs its own SaveChanges (ADR 0024)
         var result = await userManager.CreateAsync(newUser, password);
 
         if (!result.Succeeded)

@@ -37,7 +37,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
            .Property(p => p.Description)
            .HasMaxLength(Product.DescriptionMaxLength);
 
-        // Safety net: stock is guarded by the atomic operations in the repository (ADR 0018)
+        // Safety net: stock is guarded by the atomic operations in the repository (ADR 0022)
         builder.Entity<Product>()
            .ToTable(t => t.HasCheckConstraint("CK_Products_StockBalance_NonNegative", "\"StockBalance\" >= 0"));
 
@@ -124,7 +124,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 
         builder.Entity<Customer>().HasIndex(c => c.UserId).IsUnique();
 
-        // Optimistic concurrency on status transitions: Npgsql maps these shadow properties to the xmin system column (ADR 0019)
+        // Optimistic concurrency on status transitions: Npgsql maps these shadow properties to the xmin system column (ADR 0023)
         builder.Entity<Order>().Property<uint>("Version").IsRowVersion();
         builder.Entity<Purchase>().Property<uint>("Version").IsRowVersion();
 

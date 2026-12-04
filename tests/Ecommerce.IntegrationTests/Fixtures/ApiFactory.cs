@@ -5,7 +5,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Ecommerce.IntegrationTests.Fixtures;
 
-// The real API host (Program.cs) on the test database, for the tests of the HTTP edge (ADR 0021)
+// The real API host (Program.cs) on the test database, for the tests of the HTTP edge (ADR 0025)
 public sealed class ApiFactory(DatabaseFixture fixture) : WebApplicationFactory<Program>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)

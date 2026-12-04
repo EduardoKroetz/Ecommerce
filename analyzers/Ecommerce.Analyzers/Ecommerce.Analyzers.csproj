@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Project analyzers: rules that depend on context, which neither the banned APIs nor the architecture tests see (ADR 0028) -->
+  <!-- Project analyzers: rules that depend on context, which neither the banned APIs nor the architecture tests see (ADR 0033) -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework> <!-- The compiler loads analyzers only as netstandard2.0 -->
     <LangVersion>latest</LangVersion>

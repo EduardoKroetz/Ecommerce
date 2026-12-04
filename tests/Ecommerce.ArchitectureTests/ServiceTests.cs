@@ -1,6 +1,6 @@
 namespace Ecommerce.ArchitectureTests;
 
-// Service and entry point signatures (Conventions, "Services"; ADR 0013)
+// Service and entry point signatures (Conventions, "Services"; ADR 0016)
 public class ServiceTests
 {
     private const int MaxParameters = 3;
@@ -30,7 +30,7 @@ public class ServiceTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Repositories, services and controllers do not take a CancellationToken (ADR 0013).",
+            rule: "Repositories, services and controllers do not take a CancellationToken (ADR 0016).",
             fix: "Remove the parameter. Reads get the request token from ICancellationTokenProvider, inside the repository; writes are never cancelled.");
     }
 }

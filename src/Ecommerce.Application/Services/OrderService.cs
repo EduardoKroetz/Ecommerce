@@ -43,7 +43,7 @@ public class OrderService(
 
         await using var transaction = await uow.BeginTransactionAsync();
 
-        // Ascending ProductId: concurrent transactions never lock the same products in opposite orders (ADR 0018)
+        // Ascending ProductId: concurrent transactions never lock the same products in opposite orders (ADR 0022)
         foreach (var item in order.Items.OrderBy(i => i.ProductId))
             await productRepository.IncrementStockAsync(item.ProductId, item.Quantity);
 

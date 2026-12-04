@@ -16,13 +16,13 @@
 - Escopo de acesso nunca é expresso como filtro de coluna (`ByIdAndUserId`).
 
 ## Gravação e tracking
-- Repositório não salva: o service chama `uow.SaveChangesAsync()` (ADR 0020). Única exceção: `UserManager.CreateAsync`, que salva por conta própria.
+- Repositório não salva: o service chama `uow.SaveChangesAsync()` (ADR 0024). Única exceção: `UserManager.CreateAsync`, que salva por conta própria.
 - Sem `Update()`/`UpdateRange()`: entidades carregadas com tracking são gravadas pelo `SaveChanges`, só nas colunas alteradas.
-- Métodos que carregam entidade para alterar nunca usam `AsNoTracking`: a alteração não seria gravada e a versão de concorrência não seria checada (ADR 0019).
+- Métodos que carregam entidade para alterar nunca usam `AsNoTracking`: a alteração não seria gravada e a versão de concorrência não seria checada (ADR 0023).
 - `AsNoTracking` é para leitura: projeções e entidades só consultadas, como `ProductRepository.GetListByIdsAsync`.
 
 ## Entidades
-- Todas herdam `BaseEntity` (`Id`). Rica ou anêmica conforme o ADR 0014. Critérios de agregado, de valores derivados e de onde cada regra mora: docs/domain-model.md.
+- Todas herdam `BaseEntity` (`Id`). Rica ou anêmica conforme o ADR 0017. Critérios de agregado, de valores derivados e de onde cada regra mora: docs/domain-model.md.
 - Rica (tem invariante): todas as propriedades com `private set`; mudanças só por construtor ou método.
   Entidades ricas têm um construtor private sem parâmetros, exclusivo do EF, marcado com o comentário `// EF`.
   Coleções expostas como `IReadOnlyCollection<T>` sobre um campo `private readonly List<T> _nome`.
@@ -44,7 +44,7 @@
 - Todas as leituras vêm antes de abrir a transação; dentro dela, só escritas. A simulação de concorrência dos testes
   de integração depende disso: ela roda a requisição concorrente na abertura da transação, depois das leituras e antes
   de qualquer trava (`ConcurrentRequestInterceptor`). Exceção: o cadastro, em que o `UserManager.CreateAsync` lê e
-  grava dentro da transação (ADR 0020).
+  grava dentro da transação (ADR 0024).
 
 ## Nomenclatura de DTOs
 

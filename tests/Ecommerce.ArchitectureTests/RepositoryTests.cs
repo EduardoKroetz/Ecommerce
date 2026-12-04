@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace Ecommerce.ArchitectureTests;
 
-// Repository naming and signatures (Conventions, "Nomenclatura de repositórios"; ADR 0009, ADR 0020)
+// Repository naming and signatures (Conventions, "Nomenclatura de repositórios"; ADR 0011, ADR 0024)
 public partial class RepositoryTests
 {
     private static readonly string[] _roles = ["Customer", "Seller"];
@@ -46,7 +46,7 @@ public partial class RepositoryTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Add, AddRange and Delete only register the change, without I/O (Conventions, ADR 0020).",
+            rule: "Add, AddRange and Delete only register the change, without I/O (Conventions, ADR 0024).",
             fix: "Return void. The service saves with IUnitOfWork.SaveChangesAsync.");
     }
 
@@ -59,7 +59,7 @@ public partial class RepositoryTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Repositories have no Update: tracked entities are written by SaveChanges, only the changed columns (Conventions, ADR 0019).",
+            rule: "Repositories have no Update: tracked entities are written by SaveChanges, only the changed columns (Conventions, ADR 0023).",
             fix: "Load the entity with GetByIdAsync (with tracking), change it through its methods and call IUnitOfWork.SaveChangesAsync in the service. A bulk change without a rule uses the Bulk prefix (BulkAssignCategoryAsync).");
     }
 
@@ -73,7 +73,7 @@ public partial class RepositoryTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "GetBy* and GetFor* load the entity, to change it (ADR 0009).",
+            rule: "GetBy* and GetFor* load the entity, to change it (ADR 0011).",
             fix: "Return Task<Entity?>, loaded with tracking. A read for display is GetDetail* or Search* and returns a DTO.");
     }
 
@@ -87,7 +87,7 @@ public partial class RepositoryTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "GetDetail* and Search* are reads for display: they return a DTO projected in the query (ADR 0009).",
+            rule: "GetDetail* and Search* are reads for display: they return a DTO projected in the query (ADR 0011).",
             fix: "Return the DTO, or PagedResult<DTO>, from a projection in Infra/Projections, with AsNoTracking. To change the entity, use GetBy*.");
     }
 

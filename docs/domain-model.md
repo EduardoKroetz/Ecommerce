@@ -27,7 +27,7 @@ Este documento é refinado conforme a refatoração avança.
 
 DDD tático leve.
 
-- **Adotado:** entidades ricas onde há invariante (ADR 0014), agregados, repositório por agregado e linguagem ubíqua (o glossário acima).
+- **Adotado:** entidades ricas onde há invariante (ADR 0017), agregados, repositório por agregado e linguagem ubíqua (o glossário acima).
 - **Fora por enquanto:** bounded contexts, serviços de domínio e eventos de domínio (previstos para quando houver mensageria).
 
 ---
@@ -46,7 +46,7 @@ As perguntas são lidas em ordem. Quando apontam em sentidos diferentes, a terce
 
 ### Regras
 
-- A raiz implementa `IAggregateRoot`. É o que os testes de arquitetura usam para reconhecê-la (ADR 0027).
+- A raiz implementa `IAggregateRoot`. É o que os testes de arquitetura usam para reconhecê-la (ADR 0032).
 - Só a raiz do agregado tem repositório.
 - As entidades de um agregado nascem pela raiz e não têm construtor público. O `Cart.AddItem` cria o `CartItem`, e o
   construtor do `Order` cria os `OrderItem` a partir de `OrderItemData`.
@@ -58,7 +58,7 @@ As perguntas são lidas em ordem. Quando apontam em sentidos diferentes, a terce
 ### Referências por navegação (exceções)
 
 Referências entre agregados que continuam como navegação pública, em vez de `internal`. Cada uma também está na
-lista de exceções do `AggregateTests` (ADR 0027).
+lista de exceções do `AggregateTests` (ADR 0032).
 
 | Referência | Motivo |
 |---|---|
@@ -70,8 +70,8 @@ lista de exceções do `AggregateTests` (ADR 0027).
 |---|---|---|
 | `Order` | `OrderItem` | Máquina de estados; total = soma dos itens |
 | `Cart` | `CartItem` | Limite de quantidade por item; um item por produto |
-| `Purchase` | — | Status de pagamento; na criação, pelo menos um pedido, um pedido por vendedor e todos aguardando pagamento (ADR 0017) |
-| `Product` | — | Estoque nunca negativo, garantido no banco (ADR 0018) |
+| `Purchase` | — | Status de pagamento; na criação, pelo menos um pedido, um pedido por vendedor e todos aguardando pagamento (ADR 0021) |
+| `Product` | — | Estoque nunca negativo, garantido no banco (ADR 0022) |
 | `Customer` | — | — |
 | `Seller` | — | — |
 | `ProductCategory` | — | — |
@@ -108,7 +108,7 @@ Regras para valores desnormalizados:
 | Envolve só o próprio agregado | Método da entidade | `order.Ship()`, `order.Cancel()` |
 | Decide o estado de **um** agregado usando dados de outros | Método desse agregado, recebendo os dados por parâmetro. A Application carrega os dados pelo repositório, nunca por navegação. | `purchase.RecalculateTotal(orders)` |
 | Coordena **vários** agregados ou precisa de infraestrutura (repositório, consulta, tempo) | Serviço de aplicação, que carrega, chama os métodos de cada agregado e salva | `OrderService.CancelAsync` |
-| Depende de concorrência ou do estado atual no banco | Repositório, com operação atômica | `TryDecrementStockAsync` (ADR 0018) |
+| Depende de concorrência ou do estado atual no banco | Repositório, com operação atômica | `TryDecrementStockAsync` (ADR 0022) |
 
 **Serviço de domínio:** não adotado. Gatilho: uma regra pura que não pertença a nenhum agregado e seja usada por mais de um serviço de aplicação.
 

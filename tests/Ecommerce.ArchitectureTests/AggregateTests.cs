@@ -3,7 +3,7 @@ using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.ArchitectureTests;
 
-// Aggregate boundaries (domain-model.md, ADR 0015, ADR 0016)
+// Aggregate boundaries (domain-model.md, ADR 0018, ADR 0019)
 public class AggregateTests
 {
     // Public navigations between aggregates accepted in domain-model.md ("Referências por navegação")
@@ -45,7 +45,7 @@ public class AggregateTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Navigations to another aggregate are internal (ADR 0016).",
+            rule: "Navigations to another aggregate are internal (ADR 0019).",
             fix: "Make the navigation internal and reference the other aggregate by its id: commands load it through its repository, and only the Infra queries navigate. A public exception is listed in domain-model.md and in this test.");
     }
 

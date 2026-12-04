@@ -8,7 +8,7 @@ using Microsoft.CodeAnalysis.Text;
 namespace Ecommerce.Analyzers;
 
 // A method that loads an entity to change it (GetBy*/GetFor* returning an entity) never uses AsNoTracking: the change
-// would not be saved and the concurrency version would not be checked (Conventions, "Gravação e tracking"; ADR 0019).
+// would not be saved and the concurrency version would not be checked (Conventions, "Gravação e tracking"; ADR 0023).
 // Reads for display (GetDetail*, Search*) and entities only consulted (GetList*) keep AsNoTracking
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class NoTrackingInEntityLoadAnalyzer : DiagnosticAnalyzer
@@ -21,7 +21,7 @@ public sealed class NoTrackingInEntityLoadAnalyzer : DiagnosticAnalyzer
     private static readonly DiagnosticDescriptor _rule = new(
         DiagnosticId,
         title: "A method that loads an entity to change it does not use AsNoTracking",
-        messageFormat: "'{0}' loads the entity to change it: remove {1}, or the change is not saved and the concurrency version is not checked (ADR 0019)",
+        messageFormat: "'{0}' loads the entity to change it: remove {1}, or the change is not saved and the concurrency version is not checked (ADR 0023)",
         category: "Ecommerce",
         DiagnosticSeverity.Warning,
         isEnabledByDefault: true,

@@ -61,7 +61,7 @@ public class PurchaseService(
 
         await using var transaction = await uow.BeginTransactionAsync();
 
-        // Ascending ProductId: concurrent transactions never lock the same products in opposite orders (ADR 0018)
+        // Ascending ProductId: concurrent transactions never lock the same products in opposite orders (ADR 0022)
         foreach (var item in itemsBySeller.SelectMany(s => s.Items).OrderBy(i => i.ProductId))
         {
             var stockDecrementResult = await productRepository.TryDecrementStockAsync(item.ProductId, item.Quantity);
@@ -77,7 +77,7 @@ public class PurchaseService(
         var orders = itemsBySeller.Select(s => new Order(s.SellerId, s.Items, createdAt)).ToList();
         var purchase = new Purchase(customerId, request.PaymentMethod!.Value, orders, createdAt);
 
-        // The purchase is saved first to generate its id: orders reference it by id (ADR 0016)
+        // The purchase is saved first to generate its id: orders reference it by id (ADR 0019)
         purchaseRepository.Add(purchase);
 
         await uow.SaveChangesAsync();
@@ -112,7 +112,7 @@ public class PurchaseService(
         foreach (var order in ordersToCancel)
             order.Cancel();
 
-        // Ascending ProductId across all orders, not per order (ADR 0018)
+        // Ascending ProductId across all orders, not per order (ADR 0022)
         foreach (var item in ordersToCancel.SelectMany(o => o.Items).OrderBy(i => i.ProductId))
             await productRepository.IncrementStockAsync(item.ProductId, item.Quantity);
 

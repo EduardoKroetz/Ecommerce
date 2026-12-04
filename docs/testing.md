@@ -1,6 +1,6 @@
 # Padrões de teste
 
-Como escrever os testes. O que testar em cada nível e por quê: [ADR 0021](adr/0021-estrategia-de-testes.md).
+Como escrever os testes. O que testar em cada nível e por quê: [ADR 0025](adr/0025-estrategia-de-testes.md).
 As peças da infraestrutura dos testes de integração e as armadilhas conhecidas: [README do IntegrationTests](../tests/Ecommerce.IntegrationTests/README.md).
 
 - Cada comportamento é testado no nível mais barato em que pode ser observado. Ex.: a idempotência de
@@ -56,7 +56,7 @@ As peças da infraestrutura dos testes de integração e as armadilhas conhecida
 
 ## Arquitetura
 - `Ecommerce.ArchitectureTests` verifica as regras de estrutura dos guias em todos os projetos, `src` e testes. A lista
-  das regras está no [ADR 0027](adr/0027-testes-de-arquitetura.md).
+  das regras está no [quality.md](quality.md#testes-de-arquitetura); o porquê, no [ADR 0032](adr/0032-testes-de-arquitetura.md).
 - Uma classe por assunto (`LayerTests`, `AggregateTests`, `RepositoryTests`), com o comentário apontando o guia da regra.
   Os tipos inspecionados vêm de `Assemblies`.
 - Nome `{Alvo}_{Regra}`: o que é verificado e a regra que cumpre (`Repositories_ExistOnlyForAggregateRoots`).
@@ -70,7 +70,7 @@ As peças da infraestrutura dos testes de integração e as armadilhas conhecida
 - Regra nova: o teste falha antes num caso que viola a regra. Um teste que nunca falhou pode estar verificando nada.
 
 ## Analisadores
-- `Ecommerce.Analyzers.Tests` testa os analisadores do projeto ([ADR 0028](adr/0028-analisadores-do-projeto.md)) com o
+- `Ecommerce.Analyzers.Tests` testa os analisadores do projeto ([ADR 0033](adr/0033-analisadores-do-projeto.md)) com o
   `Microsoft.CodeAnalysis.Testing`: o código analisado é um texto, e `{|#0:...|}` marca onde o diagnóstico aparece.
 - Os tipos que o analisador procura (EF Core, `BaseEntity`) são declarados no próprio código de teste, sem o pacote real.
 - Por regra: um teste para cada forma que dispara e um para cada caso parecido que não dispara (a leitura que pode usar

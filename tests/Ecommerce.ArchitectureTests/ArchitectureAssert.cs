@@ -1,6 +1,6 @@
 namespace Ecommerce.ArchitectureTests;
 
-// The failure carries the rule, its source and the fix: the sensor also works as the guide (ADR 0027).
+// The failure carries the rule, its source and the fix: the sensor also works as the guide (ADR 0032).
 // Assert.Fail keeps the whole message; Assert.Empty would truncate long violations
 public static class ArchitectureAssert
 {

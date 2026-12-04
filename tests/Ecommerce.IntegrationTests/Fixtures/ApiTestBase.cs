@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 namespace Ecommerce.IntegrationTests.Fixtures;
 
 // Base for the tests of the HTTP edge: the real host and JWT, over the same database, TestData and default users
-// as the service tests. Business rules stay in the service tests (ADR 0021)
+// as the service tests. Business rules stay in the service tests (ADR 0025)
 // CS9107: the fixture is also kept by the base class. Harmless: it is a shared, read-only reference
 #pragma warning disable CS9107
 public abstract class ApiTestBase(DatabaseFixture fixture) : IntegrationTestBase(fixture)

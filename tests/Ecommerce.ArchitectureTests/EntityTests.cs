@@ -3,7 +3,7 @@ using Ecommerce.Domain.Entities;
 
 namespace Ecommerce.ArchitectureTests;
 
-// Rich and anemic entities (Conventions, "Entidades"; ADR 0014). The style is derived from the setters: all private
+// Rich and anemic entities (Conventions, "Entidades"; ADR 0017). The style is derived from the setters: all private
 // is rich, all public is anemic, and a mix of both is rejected
 public class EntityTests
 {
@@ -31,7 +31,7 @@ public class EntityTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "An entity is fully rich or fully anemic: all setters private, or all public (ADR 0014).",
+            rule: "An entity is fully rich or fully anemic: all setters private, or all public (ADR 0017).",
             fix: "In a rich entity, make the setter private and change the value in the constructor or in an entity method: Update(...) for properties without a rule of their own, a dedicated method when the change has one (Cancel). An anemic entity (pure CRUD) keeps every setter public.");
     }
 

@@ -7,7 +7,7 @@ public class OrderItem : BaseEntity
 {
     private OrderItem() { ProductName = null!; } // EF
 
-    // Snapshot of the product at purchase time (ADR 0003): price and name are frozen
+    // Snapshot of the product at purchase time (ADR 0004): price and name are frozen
     internal OrderItem(int productId, string productName, decimal unitPrice, int quantity)
     {
         if (quantity <= 0)

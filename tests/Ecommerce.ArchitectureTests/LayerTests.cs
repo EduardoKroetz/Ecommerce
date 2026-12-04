@@ -4,7 +4,7 @@ using NetArchTest.Rules;
 
 namespace Ecommerce.ArchitectureTests;
 
-// Dependencies between the layers (CLAUDE.md, ADR 0008, ADR 0016, ADR 0022)
+// Dependencies between the layers (CLAUDE.md, ADR 0010, ADR 0019, ADR 0026)
 public class LayerTests
 {
     [Fact]
@@ -31,7 +31,7 @@ public class LayerTests
 
         ArchitectureAssert.NoViolations(
             FailingTypes(result),
-            rule: "The Application does not depend on the Infra, the Api, EF Core or ASP.NET Core (ADR 0008).",
+            rule: "The Application does not depend on the Infra, the Api, EF Core or ASP.NET Core (ADR 0010).",
             fix: "Declare an interface in Application/Interfaces (repository, IUnitOfWork, provider) and implement it in the Infra. HTTP concerns stay in the Api.");
     }
 
@@ -63,8 +63,8 @@ public class LayerTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Only the Infra sees the Domain internals (ADR 0016).",
-            fix: "Remove the InternalsVisibleTo from Ecommerce.Domain.csproj. Cross-aggregate navigations are used only by the Infra queries, and tests use the public API (ADR 0021).");
+            rule: "Only the Infra sees the Domain internals (ADR 0019).",
+            fix: "Remove the InternalsVisibleTo from Ecommerce.Domain.csproj. Cross-aggregate navigations are used only by the Infra queries, and tests use the public API (ADR 0025).");
     }
 
     [Fact]
@@ -86,7 +86,7 @@ public class LayerTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Each IXRepository has one implementation, XRepository in Infra/Repositories (ADR 0008).",
+            rule: "Each IXRepository has one implementation, XRepository in Infra/Repositories (ADR 0010).",
             fix: "Name the interface I{Root}Repository, in Application/Interfaces/Repositories, and implement it once in Ecommerce.Infra.Repositories.{Root}Repository.");
     }
 
@@ -104,7 +104,7 @@ public class LayerTests
 
         ArchitectureAssert.NoViolations(
             violations,
-            rule: "Projections are static classes named {Root}Projections, one per aggregate (ADR 0022).",
+            rule: "Projections are static classes named {Root}Projections, one per aggregate (ADR 0026).",
             fix: "Make the class static, with static members, named after the aggregate root (OrderProjections), and reference it directly, without DI.");
     }
 
