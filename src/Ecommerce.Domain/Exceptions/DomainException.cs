@@ -30,5 +30,8 @@ public enum EDomainExceptionCode
     ProductStockInvalid,
     ProductCategoryNotAssociated,
     InvalidOrderItemQuantity,
-    OrderWithDuplicatedItems
+    OrderWithDuplicatedItems,
+    PaymentAlreadyConfirmed,
+    PaymentAlreadyCancelled,
+    InvalidPaymentStatus
 }

@@ -17,7 +17,10 @@ Este documento é refinado conforme a refatoração avança.
 | **Cart** | Carrinho de um Customer. Preço vivo: reflete o preço atual do produto. |
 | **Purchase** (compra) | O que o Customer faz num checkout. Agrupa os pedidos gerados e concentra o pagamento. |
 | **Order** (pedido) | A parte de uma compra que pertence a um único vendedor. Preço congelado. |
+| **Payment** (pagamento) | Uma tentativa de pagar uma compra no gateway. Uma compra pode ter várias (PIX expirado, cartão recusado, outra forma). Valor congelado. |
 
+- O `User` (`ApplicationUser`, na Infra) existe só para a autenticação. Nunca recebe dados nem termos do domínio: os
+  dados da pessoa e dos papéis ficam em entidades do domínio, ligadas aos papéis, não ao `User`.
 - Nunca usar `UserId` para representar um papel.
 - Nunca usar o termo "Buyer". O papel de comprador é sempre Customer.
 
@@ -71,6 +74,7 @@ lista de exceções do `AggregateTests` (ADR 0032).
 | `Order` | `OrderItem` | Máquina de estados; total = soma dos itens |
 | `Cart` | `CartItem` | Limite de quantidade por item; um item por produto |
 | `Purchase` | — | Status de pagamento; na criação, pelo menos um pedido, um pedido por vendedor e todos aguardando pagamento (ADR 0021) |
+| `Payment` | — | Máquina de estados; alterado pelo gateway, de forma independente da compra |
 | `Product` | — | Estoque nunca negativo, garantido no banco (ADR 0022) |
 | `Customer` | — | — |
 | `Seller` | — | — |
